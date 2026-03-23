@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MFD Client CRM — Trivedi Harshil</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0f0f0f;--ink2:#333;--muted:#888;--light:#bbb;
+  --border:#ebebeb;--bg:#ffffff;--bg2:#f9f9f9;--bg3:#f3f3f3;
+  --teal:#0e7490;--teal-light:#ecfeff;--teal-border:#a5f3fc;
+  --green:#16a34a;--green-light:#dcfce7;
+  --red:#dc2626;--red-light:#fee2e2;
+  --amber:#d97706;--amber-light:#fef9c3;
+  --shadow:0 2px 16px rgba(0,0,0,0.06);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:14px;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:#f1f1f1;}
+::-webkit-scrollbar-thumb{background:#ddd;border-radius:3px;}
+
+/* LOGIN */
+#login{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;}
+.lbox{width:100%;max-width:400px;padding:52px 44px;text-align:center;}
+.llogo{width:60px;height:60px;background:var(--ink);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:26px;}
+.ltitle{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;letter-spacing:-0.5px;margin-bottom:4px;}
+.lsub{font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:300;}
+.larn{font-size:11px;color:var(--light);margin-bottom:36px;}
+.linput{width:100%;padding:15px 18px;font-family:'Outfit',sans-serif;font-size:22px;font-weight:600;text-align:center;letter-spacing:12px;border:2px solid var(--border);border-radius:14px;outline:none;background:var(--bg2);color:var(--ink);transition:all 0.2s;margin-bottom:12px;}
+.linput:focus{border-color:var(--ink);background:#fff;}
+.lbtn{width:100%;padding:14px;background:var(--ink);color:#fff;border:none;border-radius:14px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background 0.2s;}
+.lbtn:hover{background:var(--ink2);}
+.lerr{font-size:12px;color:var(--red);margin-top:10px;display:none;}
+.lhint{font-size:11px;color:var(--light);margin-top:12px;}
+.lfooter{font-size:11px;color:var(--light);margin-top:40px;line-height:1.8;}
+
+/* APP */
+#app{display:none;}
+
+/* TOP NAV */
+.topnav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid var(--border);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+.tnbrand{display:flex;align-items:center;gap:11px;}
+.tnlogo{width:34px;height:34px;background:var(--ink);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;}
+.tnname{font-size:14px;font-weight:600;line-height:1.2;}
+.tnsub{font-size:11px;color:var(--muted);font-weight:300;}
+.tnright{display:flex;align-items:center;gap:10px;}
+.tnclock{font-size:12px;color:var(--muted);font-weight:300;}
+.lockbtn{padding:7px 16px;border:1.5px solid var(--border);border-radius:20px;background:transparent;font-family:'Outfit',sans-serif;font-size:12px;color:var(--muted);cursor:pointer;transition:all 0.2s;}
+.lockbtn:hover{color:var(--ink);border-color:var(--ink);}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 58px);}
+.sidebar{width:214px;flex-shrink:0;border-right:1px solid var(--border);padding:18px 10px;background:#fff;position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto;}
+@media(max-width:768px){.sidebar{display:none;}}
+.main{flex:1;padding:26px;background:var(--bg2);overflow-x:hidden;}
+@media(max-width:768px){.main{padding:14px;padding-bottom:80px;}}
+
+/* SIDEBAR */
+.sg{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--light);padding:0 10px;margin:16px 0 6px;}
+.sg:first-child{margin-top:0;}
+.si{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:10px;cursor:pointer;color:var(--muted);font-size:13px;border:none;background:transparent;width:100%;text-align:left;font-family:'Outfit',sans-serif;transition:all 0.15s;}
+.si:hover{background:var(--bg3);color:var(--ink);}
+.si.active{background:var(--ink);color:#fff;font-weight:500;}
+.si .ico{font-size:15px;width:20px;text-align:center;}
+.sibadge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;}
+
+/* MOBILE NAV */
+.mobnav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);z-index:100;}
+@media(max-width:768px){.mobnav{display:flex;}}
+.mnbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border:none;background:transparent;cursor:pointer;font-family:'Outfit',sans-serif;font-size:10px;color:var(--muted);}
+.mnbtn.active{color:var(--ink);}
+.mnbtn .mi{font-size:18px;}
+
+/* PANELS */
+.panel{display:none;}
+.panel.active{display:block;animation:fadeUp 0.25s ease both;}
+
+/* PAGE HEADER */
+.phdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+.ptitle{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;letter-spacing:-0.5px;line-height:1.1;}
+.psub{font-size:12px;color:var(--muted);font-weight:300;margin-top:4px;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr);}}
+.sc{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;transition:all 0.2s;}
+.sc:hover{box-shadow:var(--shadow);transform:translateY(-1px);}
+.sc-ico{font-size:20px;margin-bottom:8px;}
+.sc-val{font-size:26px;font-weight:700;letter-spacing:-1px;line-height:1;}
+.sc-lbl{font-size:12px;color:var(--muted);margin-top:3px;font-weight:300;}
+.sc-sub{font-size:11px;color:var(--green);margin-top:5px;font-weight:500;}
+
+/* CARDS */
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px;}
+.chd{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:8px;}
+.ctitle{font-size:14px;font-weight:600;}
+.csub{font-size:12px;color:var(--muted);font-weight:300;margin-top:2px;}
+
+/* BUTTONS */
+.btn{padding:9px 18px;background:var(--ink);color:#fff;border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all 0.2s;}
+.btn:hover{background:var(--ink2);}
+.btn-sm{padding:7px 13px;font-size:12px;}
+.btn-teal{background:var(--teal);}
+.btn-teal:hover{background:#0c6680;}
+.btn-out{background:transparent;border:1.5px solid var(--border);color:var(--muted);}
+.btn-out:hover{border-color:var(--ink);color:var(--ink);background:transparent;}
+.btn-full{width:100%;justify-content:center;padding:13px;}
+.btn-red{background:var(--red-light);color:var(--red);border:none;}
+.brow{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap;}
+
+/* FORM */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:13px;}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:13px;}
+.g1{margin-bottom:13px;}
+@media(max-width:620px){.g3{grid-template-columns:repeat(2,1fr);}.g2{grid-template-columns:1fr;}}
+@media(max-width:380px){.g3{grid-template-columns:1fr;}}
+.fl label{display:block;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.fl input,.fl select,.fl textarea{width:100%;padding:9px 12px;font-family:'Outfit',sans-serif;font-size:14px;color:var(--ink);border:1.5px solid var(--border);border-radius:9px;background:var(--bg2);outline:none;transition:all 0.2s;}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--ink);background:#fff;}
+.fl input[readonly]{color:var(--muted);}
+.fl textarea{resize:vertical;min-height:70px;font-size:13px;}
+.fl select{cursor:pointer;}
+.autotag{font-size:10px;color:var(--teal);font-weight:500;margin-left:5px;}
+.sdiv{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:8px 0 11px;border-bottom:1px solid var(--border);margin-bottom:14px;margin-top:4px;}
+
+/* CLIENT GRID */
+.sbar{display:flex;gap:9px;margin-bottom:14px;flex-wrap:wrap;}
+.sinput{flex:1;min-width:180px;padding:9px 13px;font-family:'Outfit',sans-serif;font-size:14px;border:1.5px solid var(--border);border-radius:9px;background:#fff;outline:none;transition:all 0.2s;}
+.sinput:focus{border-color:var(--ink);}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:11px;}
+.cc{background:#fff;border:1px solid var(--border);border-radius:13px;padding:16px;cursor:pointer;transition:all 0.2s;position:relative;}
+.cc:hover{box-shadow:var(--shadow);border-color:var(--light);transform:translateY(-1px);}
+.cc-id{font-size:10px;font-weight:600;letter-spacing:2px;color:var(--teal);margin-bottom:5px;}
+.cc-name{font-size:15px;font-weight:600;margin-bottom:3px;}
+.cc-meta{font-size:12px;color:var(--muted);font-weight:300;line-height:1.7;}
+.cc-tags{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap;}
+.tag{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500;}
+.tc{background:#dcfce7;color:#166534;}
+.tm{background:#fef9c3;color:#854d0e;}
+.ta{background:#fee2e2;color:#991b1b;}
+.tk-done{background:#dcfce7;color:#166534;}
+.tk-pending{background:#fef9c3;color:#854d0e;}
+.tk-expired{background:#fee2e2;color:#991b1b;}
+.tsip{background:#dbeafe;color:#1e40af;}
+
+/* PROFILE */
+.backbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;margin-bottom:16px;padding:7px 14px;border:1.5px solid var(--border);border-radius:20px;background:#fff;font-family:'Outfit',sans-serif;transition:all 0.2s;}
+.backbtn:hover{color:var(--ink);border-color:var(--ink);}
+.profhdr{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px;}
+.profavatar{width:52px;height:52px;background:var(--ink);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;flex-shrink:0;}
+.profname{font-size:20px;font-weight:700;letter-spacing:-0.3px;}
+.profid{font-size:10px;font-weight:600;letter-spacing:2px;color:var(--teal);margin-bottom:3px;}
+.profmeta{font-size:12px;color:var(--muted);font-weight:300;line-height:1.8;margin-top:2px;}
+
+/* PROFILE TABS */
+.ptabs{display:flex;background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:4px;margin-bottom:16px;gap:3px;overflow-x:auto;}
+.ptab{flex:1;min-width:72px;padding:8px 6px;border:none;border-radius:8px;background:transparent;font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;text-align:center;white-space:nowrap;transition:all 0.2s;}
+.ptab.active{background:var(--ink);color:#fff;}
+
+/* INFO GRID */
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+@media(max-width:560px){.ig{grid-template-columns:repeat(2,1fr);}}
+.ii{background:var(--bg2);border-radius:9px;padding:11px 13px;}
+.il{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.iv{font-size:13px;font-weight:500;color:var(--ink);}
+
+/* INVESTMENT TABLE */
+.itable{width:100%;border-collapse:collapse;}
+.itable th{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--bg2);}
+.itable td{padding:11px 12px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.itable tr:last-child td{border-bottom:none;}
+.itable tr:hover td{background:var(--bg2);}
+.tsip-badge{background:#dbeafe;color:#1e40af;font-size:11px;padding:2px 9px;border-radius:20px;font-weight:600;}
+.tls-badge{background:#ede9fe;color:#5b21b6;font-size:11px;padding:2px 9px;border-radius:20px;font-weight:600;}
+.s-active{color:var(--green);font-weight:500;}
+.s-stopped{color:var(--red);}
+.s-paused{color:var(--amber);}
+
+/* CHARTS */
+.charts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px;}
+@media(max-width:700px){.charts-grid{grid-template-columns:1fr;}}
+.chart-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;}
+.chart-title{font-size:13px;font-weight:600;margin-bottom:4px;}
+.chart-sub{font-size:11px;color:var(--muted);font-weight:300;margin-bottom:16px;}
+.chart-wrap{position:relative;height:220px;}
+.chart-wrap-sm{position:relative;height:180px;}
+
+/* ALLOC BARS */
+.abar-row{display:flex;flex-direction:column;gap:10px;}
+.abar-item{display:flex;align-items:center;gap:10px;}
+.abar-label{font-size:12px;font-weight:500;width:130px;flex-shrink:0;}
+.abar-track{flex:1;height:8px;background:var(--border);border-radius:8px;overflow:hidden;}
+.abar-fill{height:100%;border-radius:8px;transition:width 0.7s ease;}
+.abar-pct{font-size:12px;font-weight:600;width:36px;text-align:right;flex-shrink:0;}
+.abar-amt{font-size:11px;color:var(--muted);width:60px;text-align:right;flex-shrink:0;}
+
+/* ALLOC SUMMARY */
+.alloc-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.as-card{background:var(--bg2);border-radius:11px;padding:14px;text-align:center;}
+.as-pct{font-size:26px;font-weight:700;letter-spacing:-1px;margin-bottom:3px;}
+.as-label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+.as-bar{height:5px;border-radius:5px;background:var(--border);margin-top:8px;overflow:hidden;}
+.as-fill{height:100%;border-radius:5px;}
+
+/* RECOMMENDATIONS */
+.rlist{display:flex;flex-direction:column;gap:9px;}
+.ri{display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border-radius:11px;border:1px solid var(--border);}
+.ri.rh{background:#fff5f5;border-color:#fecaca;}
+.ri.rm{background:#fffbeb;border-color:#fde68a;}
+.ri.rl{background:#f0fdf4;border-color:#bbf7d0;}
+.rdot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.rdot.rh{background:var(--red);}
+.rdot.rm{background:var(--amber);}
+.rdot.rl{background:var(--green);}
+.rtitle{font-size:13px;font-weight:600;margin-bottom:2px;}
+.rdesc{font-size:12px;color:var(--muted);font-weight:300;line-height:1.6;}
+
+/* ACTIONS */
+.alist{display:flex;flex-direction:column;gap:9px;}
+.ai{background:#fff;border:1px solid var(--border);border-radius:11px;padding:13px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all 0.2s;}
+.ai:hover{box-shadow:var(--shadow);transform:translateY(-1px);}
+.adot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.aname{font-size:14px;font-weight:600;}
+.amsg{font-size:12px;color:var(--muted);font-weight:300;margin-top:1px;}
+.aid{font-size:10px;color:var(--teal);font-weight:600;margin-left:auto;white-space:nowrap;}
+
+/* STATUS */
+.st{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;}
+.st-ok{background:var(--green-light);color:var(--green);}
+.st-wait{background:var(--amber-light);color:var(--amber);}
+.st-err{background:var(--red-light);color:var(--red);}
+
+/* EMPTY */
+.empty{text-align:center;padding:48px 20px;}
+.empty-ico{font-size:44px;margin-bottom:14px;}
+.empty-t{font-size:15px;font-weight:600;margin-bottom:5px;}
+.empty-s{font-size:13px;color:var(--muted);font-weight:300;margin-bottom:18px;}
+
+/* MODAL */
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;}
+.mbg.open{display:flex;}
+.modal{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);}
+.mhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.mtitle{font-size:15px;font-weight:600;}
+.mclose{width:30px;height:30px;border:none;background:var(--bg2);border-radius:7px;cursor:pointer;font-size:15px;transition:all 0.2s;}
+.mclose:hover{background:var(--border);}
+
+/* INV SEARCH INFO */
+.clinfobox{background:var(--teal-light);border:1px solid var(--teal-border);border-radius:11px;padding:13px 15px;margin-bottom:14px;display:none;}
+.clinfobox-lbl{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:5px;}
+.clinfobox-name{font-size:15px;font-weight:600;}
+.clinfobox-meta{font-size:12px;color:var(--muted);font-weight:300;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="lbox">
+    <div class="llogo">&#128200;</div>
+    <div class="ltitle">Client CRM</div>
+    <div class="lsub">Trivedi Harshil Nileshbhai</div>
+    <div class="larn">ARN 325735 &bull; AMFI Registered Mutual Fund Distributor</div>
+    <input type="password" id="pwd" class="linput" placeholder="&#9679;&#9679;&#9679;&#9679;"
+      onkeydown="if(event.key==='Enter') doLogin()">
+    <button class="lbtn" onclick="doLogin()">Access CRM &rarr;</button>
+    <div class="lerr" id="lerr">&#10060; Incorrect password</div>
+    <div class="lhint">Your secure client management portal</div>
+    <div class="lfooter">Data stored in your Google Sheet &bull; Only you have access<br>&copy; 2026 Trivedi Harshil Nileshbhai</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- TOP NAV -->
+  <div class="topnav">
+    <div class="tnbrand">
+      <div class="tnlogo">&#128200;</div>
+      <div><div class="tnname">Client CRM</div><div class="tnsub">Trivedi Harshil &bull; ARN 325735</div></div>
+    </div>
+    <div class="tnright">
+      <div class="tnclock" id="tclock"></div>
+      <button class="lockbtn" onclick="doLogout()">&#128274; Lock</button>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sg">Overview</div>
+      <button class="si active" id="sn-dashboard" onclick="gp('dashboard')"><span class="ico">&#127968;</span>Dashboard</button>
+      <button class="si" id="sn-actions" onclick="gp('actions')"><span class="ico">&#128308;</span>Action Required<span class="sibadge" id="abadge">0</span></button>
+      <div class="sg">Clients</div>
+      <button class="si" id="sn-clients" onclick="gp('clients')"><span class="ico">&#128100;</span>All Clients</button>
+      <button class="si" id="sn-addclient" onclick="gp('addclient')"><span class="ico">&#10133;</span>Add New Client</button>
+      <div class="sg">Investments</div>
+      <button class="si" id="sn-addinv" onclick="gp('addinv')"><span class="ico">&#128200;</span>Add Investment</button>
+      <div class="sg">Data</div>
+      <button class="si" id="sn-sheet" onclick="openSheet()"><span class="ico">&#128196;</span>Google Sheet</button>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- DASHBOARD -->
+      <div id="p-dashboard" class="panel active">
+        <div class="phdr">
+          <div><div class="ptitle">Good <span id="greet">Morning</span>! &#127774;</div><div class="psub" id="greet-sub">Your client overview</div></div>
+          <button class="btn" onclick="gp('addclient')">&#10133; Add Client</button>
+        </div>
+        <div class="stats">
+          <div class="sc" onclick="gp('clients')"><div class="sc-ico">&#128100;</div><div class="sc-val" id="s-total">0</div><div class="sc-lbl">Total Clients</div><div class="sc-sub" id="s-total-sub">Getting started</div></div>
+          <div class="sc" onclick="gp('clients')"><div class="sc-ico">&#128200;</div><div class="sc-val" id="s-sip">0</div><div class="sc-lbl">Active SIPs</div><div class="sc-sub">Across all clients</div></div>
+          <div class="sc" onclick="gp('actions')"><div class="sc-ico">&#128308;</div><div class="sc-val" id="s-act">0</div><div class="sc-lbl">Action Required</div><div class="sc-sub">Needs attention</div></div>
+          <div class="sc" onclick="gp('clients')"><div class="sc-ico">&#9989;</div><div class="sc-val" id="s-kyc">0</div><div class="sc-lbl">KYC Done</div><div class="sc-sub">Verified clients</div></div>
+        </div>
+        <div class="card">
+          <div class="chd"><div><div class="ctitle">Recent Clients</div><div class="csub">Last added</div></div><button class="btn btn-out btn-sm" onclick="gp('clients')">View All</button></div>
+          <div id="recent-list"></div>
+        </div>
+        <div class="card">
+          <div class="chd"><div class="ctitle">Quick Actions</div></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;">
+            <button class="btn btn-out btn-full" onclick="gp('addclient')">&#10133; New Client</button>
+            <button class="btn btn-out btn-full" onclick="gp('addinv')">&#128200; Add Investment</button>
+            <button class="btn btn-out btn-full" onclick="openSheet()">&#128196; View Sheet</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div id="p-actions" class="panel">
+        <div class="phdr"><div><div class="ptitle">Action Required</div><div class="psub">Clients needing your attention</div></div></div>
+        <div id="action-container"></div>
+      </div>
+
+      <!-- CLIENTS -->
+      <div id="p-clients" class="panel">
+        <div class="phdr">
+          <div><div class="ptitle">All Clients</div><div class="psub" id="clients-sub">0 clients</div></div>
+          <button class="btn" onclick="gp('addclient')">&#10133; Add Client</button>
+        </div>
+        <div class="sbar">
+          <input type="text" class="sinput" id="search-in" placeholder="&#128269; Search by name, INV001 or PAN..." oninput="filterC()">
+        </div>
+        <div class="cgrid" id="cgrid"></div>
+      </div>
+
+      <!-- ADD CLIENT -->
+      <div id="p-addclient" class="panel">
+        <div class="phdr"><div><div class="ptitle">Add New Client</div><div class="psub">Fill KYC and personal details</div></div></div>
+        <div class="card">
+          <div class="sdiv">&#128100; Personal Details</div>
+          <div class="g3">
+            <div class="fl"><label>Full Name *</label><input type="text" id="ac-n" placeholder="Name as per PAN"></div>
+            <div class="fl"><label>Date of Birth *<span class="autotag">→ AGE AUTO</span></label><input type="date" id="ac-dob" onchange="calcAge('ac-dob','ac-age')"></div>
+            <div class="fl"><label>Age</label><input type="text" id="ac-age" readonly placeholder="Auto calculated"></div>
+            <div class="fl"><label>PAN Number *</label><input type="text" id="ac-pan" placeholder="ABCDE1234F" maxlength="10" oninput="this.value=this.value.toUpperCase()"></div>
+            <div class="fl"><label>Mobile *</label><input type="tel" id="ac-mob" placeholder="+91 98765 43210"></div>
+            <div class="fl"><label>Email</label><input type="email" id="ac-em" placeholder="client@email.com"></div>
+            <div class="fl"><label>Occupation</label><input type="text" id="ac-occ" placeholder="e.g. Engineer, Business"></div>
+            <div class="fl"><label>Risk Profile *</label>
+              <select id="ac-risk"><option value="">— Select —</option><option>Conservative</option><option>Moderate</option><option>Aggressive</option></select>
+            </div>
+            <div class="fl"><label>KYC Status *</label>
+              <select id="ac-kyc"><option value="">— Select —</option><option>Done</option><option>Pending</option><option>Expired</option></select>
+            </div>
+          </div>
+          <div class="g1"><div class="fl"><label>Address</label><textarea id="ac-addr" placeholder="Full address"></textarea></div></div>
+          <div class="sdiv">&#127981; Bank Details</div>
+          <div class="g3">
+            <div class="fl"><label>Bank Name</label><input type="text" id="ac-bank" placeholder="e.g. HDFC Bank"></div>
+            <div class="fl"><label>Account Number</label><input type="text" id="ac-acc" placeholder="Account number"></div>
+            <div class="fl"><label>IFSC Code</label><input type="text" id="ac-ifsc" placeholder="HDFC0001234" oninput="this.value=this.value.toUpperCase()"></div>
+          </div>
+          <div class="sdiv">&#128101; Nominee Details</div>
+          <div class="g3">
+            <div class="fl"><label>Nominee Name</label><input type="text" id="ac-nn" placeholder="Nominee full name"></div>
+            <div class="fl"><label>Relation</label><input type="text" id="ac-nr" placeholder="e.g. Spouse, Son"></div>
+            <div class="fl"><label>PAN / Aadhaar Last 4</label><input type="text" id="ac-nid" placeholder="Last 4 digits" maxlength="10"></div>
+          </div>
+          <div class="sdiv">&#128203; Notes</div>
+          <div class="g1"><div class="fl"><textarea id="ac-notes" placeholder="Any additional notes..."></textarea></div></div>
+          <div class="brow">
+            <button class="btn btn-out" onclick="clearAC()">Clear</button>
+            <button class="btn btn-full" onclick="saveClient()">&#9989; Save Client &rarr;</button>
+          </div>
+          <div id="ac-status" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <!-- ADD INVESTMENT -->
+      <div id="p-addinv" class="panel">
+        <div class="phdr"><div><div class="ptitle">Add Investment</div><div class="psub">Search client then add SIP or Lumpsum</div></div></div>
+        <div class="card">
+          <div class="sdiv">&#128269; Find Client</div>
+          <div class="g2">
+            <div class="fl"><label>Search (Name / ID / PAN)</label><input type="text" id="inv-srch" placeholder="Type name, INV001 or PAN..." oninput="srchInv()"></div>
+            <div class="fl"><label>Select Client *</label>
+              <select id="inv-sel" onchange="fillInvClient()"><option value="">— Select client —</option></select>
+            </div>
+          </div>
+          <div class="clinfobox" id="cinfobox">
+            <div class="clinfobox-lbl">Selected Client</div>
+            <div class="clinfobox-name" id="cinfobox-name">-</div>
+            <div class="clinfobox-meta" id="cinfobox-meta">-</div>
+          </div>
+          <div class="sdiv">&#128200; Investment Details</div>
+          <div class="g3">
+            <div class="fl"><label>Investment Type *</label>
+              <select id="inv-type"><option value="">— Select —</option><option value="SIP">SIP (Monthly)</option><option value="Lumpsum">Lumpsum</option></select>
+            </div>
+            <div class="fl"><label>Fund Category *</label>
+              <select id="inv-cat">
+                <option value="">— Select —</option>
+                <optgroup label="Equity">
+                  <option>Large Cap</option><option>Mid Cap</option><option>Small Cap</option>
+                  <option>Large &amp; Mid Cap</option><option>Multi Cap</option><option>Flexi Cap</option>
+                  <option>Focused Fund</option><option>Sectoral / Thematic</option>
+                </optgroup>
+                <optgroup label="Hybrid">
+                  <option>Aggressive Hybrid</option><option>Balanced Advantage</option>
+                  <option>Conservative Hybrid</option><option>Multi Asset Allocation</option>
+                </optgroup>
+                <optgroup label="Debt">
+                  <option>Liquid</option><option>Money Market</option><option>Short Duration</option>
+                  <option>Corporate Bond</option><option>Dynamic Bond</option>
+                </optgroup>
+                <optgroup label="Others">
+                  <option>NCD</option><option>PPF</option><option>Fixed Deposit</option><option>Other</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="fl"><label>Amount (&#8377;) *</label><input type="number" id="inv-amt" placeholder="e.g. 10000"></div>
+            <div class="fl"><label>Start Date *</label><input type="date" id="inv-date"></div>
+            <div class="fl"><label>Status</label>
+              <select id="inv-status"><option value="Active">Active</option><option value="Paused">Paused</option><option value="Stopped">Stopped</option></select>
+            </div>
+            <div class="fl"><label>Notes</label><input type="text" id="inv-notes" placeholder="Optional"></div>
+          </div>
+          <div class="brow">
+            <button class="btn btn-out" onclick="clearInv()">Clear</button>
+            <button class="btn btn-full" onclick="saveInv()">&#9989; Save Investment &rarr;</button>
+          </div>
+          <div id="inv-status-msg" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <!-- CLIENT PROFILE -->
+      <div id="p-profile" class="panel">
+        <button class="backbtn" onclick="gp('clients')">&#8592; Back to Clients</button>
+        <div class="profhdr">
+          <div style="display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;">
+            <div class="profavatar" id="prof-av">?</div>
+            <div style="flex:1;">
+              <div class="profid" id="prof-id">-</div>
+              <div class="profname" id="prof-nm">-</div>
+              <div class="profmeta" id="prof-meta">-</div>
+              <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;" id="prof-tags"></div>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-teal" onclick="addInvForClient()">&#10133; Add Investment</button>
+              <button class="btn btn-sm btn-out" onclick="openEdit()">&#9998; Edit</button>
+            </div>
+          </div>
+        </div>
+        <div class="ptabs">
+          <button class="ptab active" id="pt-ov" onclick="spt('ov')">Overview</button>
+          <button class="ptab" id="pt-det" onclick="spt('det')">KYC Details</button>
+          <button class="ptab" id="pt-inv" onclick="spt('inv')">Investments</button>
+          <button class="ptab" id="pt-port" onclick="spt('port')">Portfolio</button>
+          <button class="ptab" id="pt-rec" onclick="spt('rec')">Recommendations</button>
+        </div>
+        <div id="pt-ov-c"></div>
+        <div id="pt-det-c" style="display:none;"></div>
+        <div id="pt-inv-c" style="display:none;"></div>
+        <div id="pt-port-c" style="display:none;"></div>
+        <div id="pt-rec-c" style="display:none;"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MOBILE NAV -->
+  <div class="mobnav">
+    <button class="mnbtn active" id="mn-dashboard" onclick="gp('dashboard')"><span class="mi">&#127968;</span>Home</button>
+    <button class="mnbtn" id="mn-clients" onclick="gp('clients')"><span class="mi">&#128100;</span>Clients</button>
+    <button class="mnbtn" id="mn-addclient" onclick="gp('addclient')"><span class="mi">&#10133;</span>Add</button>
+    <button class="mnbtn" id="mn-addinv" onclick="gp('addinv')"><span class="mi">&#128200;</span>Invest</button>
+    <button class="mnbtn" id="mn-actions" onclick="gp('actions')"><span class="mi">&#128308;</span>Actions</button>
+  </div>
+
+</div>
+
+<!-- EDIT MODAL -->
+<div class="mbg" id="edit-modal">
+  <div class="modal">
+    <div class="mhd"><div class="mtitle">Edit Client</div><button class="mclose" onclick="closeM('edit-modal')">&#10005;</button></div>
+    <div id="edit-body"></div>
+  </div>
+</div>
+<script>
+'use strict';
+var SHEET_URL='https://script.google.com/macros/s/AKfycbz53Hsx1w3454g9Wd-_dNrVYAw1hjewAgTdQ7xcNI6NSRsVTipJj-ZItCUbiIwiAQSP/exec';
+var SHEET_ID='1E1NhV3ZhWhXYdqMfKGvb9W3dU08AE2XRu4OGdCEsftQ';
+var CLIENTS=[];
+var INVESTMENTS=[];
+var CUR=null;
+var CHARTS={};
+
+/* CHART COLORS */
+var CHART_COLORS=['#0e7490','#2563eb','#7c3aed','#16a34a','#d97706','#dc2626','#0891b2','#4f46e5','#9333ea','#15803d','#b45309','#b91c1c'];
+var EQ_CATS=['Large Cap','Mid Cap','Small Cap','Large & Mid Cap','Multi Cap','Flexi Cap','Focused Fund','Sectoral / Thematic','Aggressive Hybrid'];
+var HY_CATS=['Balanced Advantage','Conservative Hybrid','Multi Asset Allocation'];
+var DT_CATS=['Liquid','Money Market','Short Duration','Corporate Bond','Dynamic Bond','NCD','Fixed Deposit','PPF'];
+
+/* HELPERS */
+function fmt(n){
+  if(!n||isNaN(n)) return '\u20B90';
+  if(n>=1e7) return '\u20B9'+(n/1e7).toFixed(2)+' Cr';
+  if(n>=1e5) return '\u20B9'+(n/1e5).toFixed(2)+' L';
+  if(n>=1e3) return '\u20B9'+(n/1e3).toFixed(1)+'K';
+  return '\u20B9'+Math.round(n).toLocaleString('en-IN');
+}
+function gv(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function sv(id,v){var e=document.getElementById(id);if(e)e.value=v;}
+function el(id){return document.getElementById(id);}
+function set(id,html){var e=el(id);if(e)e.innerHTML=html;}
+
+function genId(){
+  var nums=CLIENTS.map(function(c){var m=c.id&&c.id.match(/INV(\d+)/);return m?parseInt(m[1]):0;});
+  var max=nums.length?Math.max.apply(null,nums):0;
+  return 'INV'+String(max+1).padStart(3,'0');
+}
+function initials(name){
+  if(!name) return '?';
+  var p=name.trim().split(' ');
+  return p.length>1?(p[0][0]+p[p.length-1][0]).toUpperCase():name[0].toUpperCase();
+}
+function today(){
+  var d=new Date(),mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return d.getDate()+' '+mo[d.getMonth()]+' '+d.getFullYear();
+}
+function getAge(dob){
+  if(!dob) return null;
+  var t=new Date(),b=new Date(dob),age=t.getFullYear()-b.getFullYear();
+  if(t.getMonth()<b.getMonth()||(t.getMonth()===b.getMonth()&&t.getDate()<b.getDate())) age--;
+  return age;
+}
+function riskTag(r){
+  if(r==='Conservative') return '<span class="tag tc">Conservative</span>';
+  if(r==='Aggressive') return '<span class="tag ta">Aggressive</span>';
+  return '<span class="tag tm">Moderate</span>';
+}
+function kycTag(k){
+  var cls=k==='Done'?'tk-done':k==='Pending'?'tk-pending':'tk-expired';
+  return '<span class="tag '+cls+'">KYC '+k+'</span>';
+}
+function destroyChart(id){if(CHARTS[id]){CHARTS[id].destroy();delete CHARTS[id];}}
+
+/* CLOCK */
+function updateClock(){
+  var now=new Date(),mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],da=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var h=now.getHours(),m=now.getMinutes(),ap=h>=12?'PM':'AM';
+  h=h%12;if(h===0)h=12;m=m<10?'0'+m:''+m;
+  var tcEl=el('tclock');if(tcEl)tcEl.textContent=da[now.getDay()]+', '+now.getDate()+' '+mo[now.getMonth()]+' | '+h+':'+m+' '+ap;
+  var grEl=el('greet');if(grEl)grEl.textContent=now.getHours()<12?'Morning':now.getHours()<17?'Afternoon':'Evening';
+}
+updateClock();setInterval(updateClock,1000);
+
+/* PASSWORD */
+function doLogin(){
+  var v=gv('pwd');
+  if(v==='1998'){
+    el('login').style.display='none';
+    el('app').style.display='block';
+    el('lerr').style.display='none';
+    sv('pwd','');
+    loadStorage();
+    refreshAll();
+  } else {
+    el('lerr').style.display='block';
+    sv('pwd','');
+    el('pwd').focus();
+  }
+}
+function doLogout(){
+  el('app').style.display='none';
+  el('login').style.display='flex';
+  sv('pwd','');
+}
+
+/* STORAGE */
+function saveStorage(){
+  try{localStorage.setItem('crm_c',JSON.stringify(CLIENTS));localStorage.setItem('crm_i',JSON.stringify(INVESTMENTS));}catch(e){}
+}
+function loadStorage(){
+  try{
+    var c=localStorage.getItem('crm_c'),i=localStorage.getItem('crm_i');
+    if(c)CLIENTS=JSON.parse(c);
+    if(i)INVESTMENTS=JSON.parse(i);
+  }catch(e){CLIENTS=[];INVESTMENTS=[];}
+}
+
+/* PANELS */
+function gp(name){
+  var panels=['dashboard','actions','clients','addclient','addinv','profile'];
+  panels.forEach(function(p){var e=el('p-'+p);if(e)e.classList.toggle('active',p===name);});
+  var navs=['dashboard','actions','clients','addclient','addinv'];
+  navs.forEach(function(n){
+    var sb=el('sn-'+n),mb=el('mn-'+n);
+    if(sb)sb.classList.toggle('active',n===name);
+    if(mb)mb.classList.toggle('active',n===name);
+  });
+  if(name==='dashboard')renderDash();
+  if(name==='clients')renderGrid(CLIENTS);
+  if(name==='actions')renderActions();
+  if(name==='addinv')fillInvDrop();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* AGE CALC */
+function calcAge(dobId,ageId){
+  var dob=gv(dobId);
+  if(dob){var a=getAge(dob);sv(ageId,a!==null?a+' years':'');}
+}
+
+/* DASHBOARD */
+function renderDash(){
+  var total=CLIENTS.length;
+  var sips=INVESTMENTS.filter(function(i){return i.type==='SIP'&&i.status==='Active';}).length;
+  var kyc=CLIENTS.filter(function(c){return c.kyc==='Done';}).length;
+  var acts=getActions();
+  sv('s-total',total);sv('s-sip',sips);sv('s-act',acts.length);sv('s-kyc',kyc);
+  el('abadge').textContent=acts.length;
+  var gsEl=el('greet-sub');
+  if(gsEl)gsEl.textContent=total+' client'+(total!==1?'s':'')+' \u2022 '+sips+' active SIP'+(sips!==1?'s':'')+' \u2022 '+acts.length+' action'+(acts.length!==1?'s':'')+' needed';
+  var stEl=el('s-total-sub');if(stEl)stEl.textContent=total>0?total+' registered':'Add first client';
+  var recent=CLIENTS.slice(-5).reverse();
+  var rlEl=el('recent-list');
+  if(!recent.length){
+    rlEl.innerHTML='<div class="empty"><div class="empty-ico">&#128100;</div><div class="empty-t">No clients yet</div><div class="empty-s">Add your first client to get started</div><button class="btn" onclick="gp(\'addclient\')">&#10133; Add First Client</button></div>';
+    return;
+  }
+  var h='<div style="overflow-x:auto;"><table class="itable"><thead><tr><th>ID</th><th>Name</th><th>Risk</th><th>KYC</th><th></th></tr></thead><tbody>';
+  recent.forEach(function(c){
+    h+='<tr><td style="color:var(--teal);font-weight:600;font-size:12px;">'+c.id+'</td>';
+    h+='<td><strong>'+c.name+'</strong><br><span style="font-size:11px;color:var(--muted);">'+c.mobile+'</span></td>';
+    h+='<td>'+riskTag(c.risk)+'</td><td>'+kycTag(c.kyc)+'</td>';
+    h+='<td><button class="btn btn-sm btn-out" onclick="openProf(\''+c.id+'\')">View</button></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  rlEl.innerHTML=h;
+}
+
+/* CLIENT GRID */
+function renderGrid(list){
+  var csEl=el('clients-sub');if(csEl)csEl.textContent=list.length+' client'+(list.length!==1?'s':'');
+  var cg=el('cgrid');if(!cg)return;
+  if(!list.length){
+    cg.innerHTML='<div class="empty" style="grid-column:1/-1;"><div class="empty-ico">&#128100;</div><div class="empty-t">No clients found</div><div class="empty-s">Try a different search or add a new client</div><button class="btn" onclick="gp(\'addclient\')">&#10133; Add Client</button></div>';
+    return;
+  }
+  var h='';
+  list.forEach(function(c){
+    var invs=INVESTMENTS.filter(function(i){return i.clientId===c.id;});
+    var sips=invs.filter(function(i){return i.type==='SIP'&&i.status==='Active';}).length;
+    h+='<div class="cc" onclick="openProf(\''+c.id+'\')">';
+    h+='<div class="cc-id">'+c.id+'</div>';
+    h+='<div class="cc-name">'+c.name+'</div>';
+    h+='<div class="cc-meta">'+c.mobile+(c.occupation?' &bull; '+c.occupation:'')+(getAge(c.dob)?' &bull; Age '+getAge(c.dob):'')+'</div>';
+    h+='<div class="cc-tags">'+riskTag(c.risk)+kycTag(c.kyc)+(sips>0?'<span class="tag tsip">'+sips+' SIP</span>':'')+'</div>';
+    h+='</div>';
+  });
+  cg.innerHTML=h;
+}
+function filterC(){
+  var q=gv('search-in').toLowerCase();
+  if(!q){renderGrid(CLIENTS);return;}
+  renderGrid(CLIENTS.filter(function(c){
+    return (c.name&&c.name.toLowerCase().includes(q))||
+           (c.id&&c.id.toLowerCase().includes(q))||
+           (c.pan&&c.pan.toLowerCase().includes(q))||
+           (c.mobile&&c.mobile.includes(q));
+  }));
+}
+
+/* SAVE CLIENT */
+function saveClient(){
+  var name=gv('ac-n'),mob=gv('ac-mob'),risk=gv('ac-risk'),kyc=gv('ac-kyc');
+  if(!name||!mob||!risk||!kyc){alert('Please fill: Name, Mobile, Risk Profile and KYC Status');return;}
+  var id=genId();
+  var dob=gv('ac-dob');
+  var c={id:id,name:name,dob:dob,pan:gv('ac-pan'),mobile:mob,email:gv('ac-em'),occupation:gv('ac-occ'),risk:risk,kyc:kyc,address:gv('ac-addr'),bankName:gv('ac-bank'),accountNo:gv('ac-acc'),ifsc:gv('ac-ifsc'),nomName:gv('ac-nn'),nomRel:gv('ac-nr'),nomId:gv('ac-nid'),notes:gv('ac-notes'),dateAdded:today()};
+  CLIENTS.push(c);
+  saveStorage();
+  pushClient(c);
+  var acEl=el('ac-status');if(acEl)acEl.innerHTML='<span class="st st-ok">&#9989; Client '+id+' saved successfully!</span>';
+  clearAC();
+  refreshAll();
+  setTimeout(function(){var e=el('ac-status');if(e)e.innerHTML='';gp('clients');},2000);
+}
+function clearAC(){
+  ['ac-n','ac-dob','ac-age','ac-pan','ac-mob','ac-em','ac-occ','ac-addr','ac-bank','ac-acc','ac-ifsc','ac-nn','ac-nr','ac-nid','ac-notes'].forEach(function(id){sv(id,'');});
+  sv('ac-risk','');sv('ac-kyc','');
+}
+
+/* SAVE INVESTMENT */
+function fillInvDrop(){
+  var s=el('inv-sel');if(!s)return;
+  s.innerHTML='<option value="">— Select client —</option>';
+  CLIENTS.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.id+' \u2014 '+c.name;s.appendChild(o);});
+  var d=new Date(),dd=String(d.getDate()).padStart(2,'0'),mm=String(d.getMonth()+1).padStart(2,'0');
+  sv('inv-date',d.getFullYear()+'-'+mm+'-'+dd);
+}
+function srchInv(){
+  var q=gv('inv-srch').toLowerCase();
+  var s=el('inv-sel');if(!s)return;
+  s.innerHTML='<option value="">— Select client —</option>';
+  var f=CLIENTS.filter(function(c){return(c.name&&c.name.toLowerCase().includes(q))||(c.id&&c.id.toLowerCase().includes(q))||(c.pan&&c.pan.toLowerCase().includes(q));});
+  f.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.id+' \u2014 '+c.name;s.appendChild(o);});
+}
+function fillInvClient(){
+  var id=gv('inv-sel');
+  var box=el('cinfobox');if(!box)return;
+  if(!id){box.style.display='none';return;}
+  var c=CLIENTS.find(function(x){return x.id===id;});
+  if(!c){box.style.display='none';return;}
+  var nm=el('cinfobox-name');if(nm)nm.textContent=c.name;
+  var mt=el('cinfobox-meta');if(mt)mt.textContent=c.id+' \u2022 '+c.risk+' \u2022 Age '+(getAge(c.dob)||'—')+' \u2022 KYC '+c.kyc;
+  box.style.display='block';
+}
+function saveInv(){
+  var cid=gv('inv-sel'),type=gv('inv-type'),cat=gv('inv-cat'),amt=gv('inv-amt'),date=gv('inv-date');
+  if(!cid){alert('Please select a client');return;}
+  if(!type||!cat||!amt){alert('Please fill Investment Type, Category and Amount');return;}
+  var c=CLIENTS.find(function(x){return x.id===cid;});
+  var inv={id:'I'+Date.now(),date:today(),clientId:cid,clientName:c?c.name:'',type:type,category:cat,amount:parseFloat(amt),startDate:date,status:gv('inv-status')||'Active',notes:gv('inv-notes')};
+  INVESTMENTS.push(inv);
+  saveStorage();
+  pushInv(inv);
+  var smEl=el('inv-status-msg');if(smEl)smEl.innerHTML='<span class="st st-ok">&#9989; Investment saved for '+(c?c.name:'client')+'!</span>';
+  clearInv();
+  refreshAll();
+  setTimeout(function(){var e=el('inv-status-msg');if(e)e.innerHTML='';},2500);
+}
+function clearInv(){
+  sv('inv-srch','');sv('inv-sel','');sv('inv-type','');sv('inv-cat','');sv('inv-amt','');sv('inv-notes','');sv('inv-status','Active');
+  var box=el('cinfobox');if(box)box.style.display='none';
+}
+
+/* PROFILE */
+function openProf(id){
+  var c=CLIENTS.find(function(x){return x.id===id;});
+  if(!c)return;
+  CUR=c;
+  var avEl=el('prof-av');if(avEl)avEl.textContent=initials(c.name);
+  var idEl=el('prof-id');if(idEl)idEl.textContent=c.id;
+  var nmEl=el('prof-nm');if(nmEl)nmEl.textContent=c.name;
+  var age=getAge(c.dob);
+  var metaEl=el('prof-meta');if(metaEl)metaEl.textContent=(age?'Age '+age+' \u2022 ':'')+( c.occupation||'')+( c.mobile?' \u2022 '+c.mobile:'')+( c.email?' \u2022 '+c.email:'');
+  var tgsEl=el('prof-tags');if(tgsEl)tgsEl.innerHTML=riskTag(c.risk)+kycTag(c.kyc);
+  gp('profile');
+  spt('ov');
+}
+
+function spt(tab){
+  ['ov','det','inv','port','rec'].forEach(function(t){
+    var btn=el('pt-'+t),cont=el('pt-'+t+'-c');
+    if(btn)btn.classList.toggle('active',t===tab);
+    if(cont)cont.style.display=t===tab?'block':'none';
+  });
+  var c=CUR;if(!c)return;
+  var invs=INVESTMENTS.filter(function(i){return i.clientId===c.id;});
+  if(tab==='ov')renderOv(c,invs);
+  if(tab==='det')renderDet(c);
+  if(tab==='inv')renderInvTab(invs);
+  if(tab==='port')renderPort(c,invs);
+  if(tab==='rec')renderRec(c,invs);
+}
+
+function renderOv(c,invs){
+  var totalInv=invs.reduce(function(s,i){return s+i.amount;},0);
+  var activeSips=invs.filter(function(i){return i.type==='SIP'&&i.status==='Active';});
+  var monthSip=activeSips.reduce(function(s,i){return s+i.amount;},0);
+  var h='<div class="card"><div class="chd"><div class="ctitle">Investment Summary</div><button class="btn btn-sm btn-teal" onclick="addInvForClient()">&#10133; Add Investment</button></div>';
+  h+='<div class="ig">';
+  h+='<div class="ii"><div class="il">Total Invested</div><div class="iv">'+fmt(totalInv)+'</div></div>';
+  h+='<div class="ii"><div class="il">Active SIPs</div><div class="iv">'+activeSips.length+'</div></div>';
+  h+='<div class="ii"><div class="il">Monthly SIP</div><div class="iv">'+fmt(monthSip)+'</div></div>';
+  h+='<div class="ii"><div class="il">Total Investments</div><div class="iv">'+invs.length+'</div></div>';
+  h+='<div class="ii"><div class="il">Risk Profile</div><div class="iv">'+c.risk+'</div></div>';
+  h+='<div class="ii"><div class="il">Client Since</div><div class="iv">'+c.dateAdded+'</div></div>';
+  h+='</div></div>';
+  set('pt-ov-c',h);
+}
+
+function renderDet(c){
+  function row(l,v){return '<div class="ii"><div class="il">'+l+'</div><div class="iv">'+(v||'—')+'</div></div>';}
+  var h='<div class="card"><div class="ctitle" style="margin-bottom:16px;">Personal Details</div><div class="ig">';
+  h+=row('Full Name',c.name)+row('Date of Birth',c.dob)+row('Age',getAge(c.dob)?getAge(c.dob)+' years':null);
+  h+=row('PAN',c.pan)+row('Mobile',c.mobile)+row('Email',c.email);
+  h+=row('Occupation',c.occupation)+row('KYC Status',c.kyc);
+  h+='</div></div>';
+  h+='<div class="card"><div class="ctitle" style="margin-bottom:16px;">Bank Details</div><div class="ig">';
+  h+=row('Bank Name',c.bankName)+row('Account Number',c.accountNo)+row('IFSC Code',c.ifsc);
+  h+='</div></div>';
+  h+='<div class="card"><div class="ctitle" style="margin-bottom:16px;">Nominee Details</div><div class="ig">';
+  h+=row('Nominee Name',c.nomName)+row('Relation',c.nomRel)+row('ID Last 4',c.nomId);
+  h+='</div></div>';
+  if(c.address||c.notes){
+    h+='<div class="card"><div class="ig">';
+    if(c.address)h+='<div class="ii" style="grid-column:1/-1"><div class="il">Address</div><div class="iv">'+c.address+'</div></div>';
+    if(c.notes)h+='<div class="ii" style="grid-column:1/-1"><div class="il">Notes</div><div class="iv">'+c.notes+'</div></div>';
+    h+='</div></div>';
+  }
+  set('pt-det-c',h);
+}
+
+function renderInvTab(invs){
+  var h='<div class="card"><div class="chd"><div class="ctitle">Investment History</div><button class="btn btn-sm btn-teal" onclick="addInvForClient()">&#10133; Add</button></div>';
+  if(!invs.length){h+='<div class="empty"><div class="empty-ico">&#128200;</div><div class="empty-t">No investments yet</div><div class="empty-s">Add the first investment for this client</div></div></div>';set('pt-inv-c',h);return;}
+  h+='<div style="overflow-x:auto;"><table class="itable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Status</th></tr></thead><tbody>';
+  invs.forEach(function(i){
+    var badge=i.type==='SIP'?'<span class="tsip-badge">SIP</span>':'<span class="tls-badge">Lumpsum</span>';
+    var sc='s-'+i.status.toLowerCase();
+    h+='<tr><td>'+i.startDate+'</td><td>'+badge+'</td><td>'+i.category+'</td>';
+    h+='<td><strong>'+fmt(i.amount)+'</strong>'+(i.type==='SIP'?' <span style="font-size:11px;color:var(--muted);">/mo</span>':'')+'</td>';
+    h+='<td><span class="'+sc+'">'+i.status+'</span></td></tr>';
+  });
+  h+='</tbody></table></div></div>';
+  set('pt-inv-c',h);
+}
+
+/* PORTFOLIO WITH CHARTS */
+function renderPort(c,invs){
+  if(!invs.length){
+    set('pt-port-c','<div class="empty"><div class="empty-ico">&#128200;</div><div class="empty-t">No investments yet</div><div class="empty-s">Add investments to see portfolio analysis</div></div>');
+    return;
+  }
+
+  /* Categorise */
+  var eq=0,hy=0,dt=0,total=0;
+  var catMap={};
+  var typeMap={SIP:0,Lumpsum:0};
+  var monthMap={};
+  invs.forEach(function(i){
+    total+=i.amount;
+    catMap[i.category]=(catMap[i.category]||0)+i.amount;
+    if(EQ_CATS.indexOf(i.category)>=0) eq+=i.amount;
+    else if(HY_CATS.indexOf(i.category)>=0) hy+=i.amount;
+    else if(DT_CATS.indexOf(i.category)>=0) dt+=i.amount;
+    if(typeMap[i.type]!==undefined) typeMap[i.type]+=i.amount;
+    if(i.startDate){var mo=i.startDate.substring(0,7);monthMap[mo]=(monthMap[mo]||0)+i.amount;}
+  });
+
+  var eqP=total?Math.round(eq/total*100):0;
+  var hyP=total?Math.round(hy/total*100):0;
+  var dtP=total?Math.round(dt/total*100):0;
+
+  /* Asset summary */
+  var h='<div class="card"><div class="ctitle" style="margin-bottom:14px;">Asset Allocation Overview</div>';
+  h+='<div class="alloc-sum">';
+  h+='<div class="as-card"><div class="as-pct" style="color:#1e40af;">'+eqP+'%</div><div class="as-label">Equity</div><div class="as-bar"><div class="as-fill" style="width:'+eqP+'%;background:#3b82f6;"></div></div></div>';
+  h+='<div class="as-card"><div class="as-pct" style="color:#16a34a;">'+hyP+'%</div><div class="as-label">Hybrid</div><div class="as-bar"><div class="as-fill" style="width:'+hyP+'%;background:#22c55e;"></div></div></div>';
+  h+='<div class="as-card"><div class="as-pct" style="color:#d97706;">'+dtP+'%</div><div class="as-label">Debt</div><div class="as-bar"><div class="as-fill" style="width:'+dtP+'%;background:#f59e0b;"></div></div></div>';
+  h+='</div></div>';
+
+  /* Charts grid */
+  h+='<div class="charts-grid">';
+
+  /* Chart 1 - Asset Donut */
+  h+='<div class="chart-card"><div class="chart-title">Asset Allocation</div><div class="chart-sub">Equity / Hybrid / Debt split</div><div class="chart-wrap-sm"><canvas id="ch-alloc"></canvas></div></div>';
+
+  /* Chart 2 - SIP vs Lumpsum */
+  h+='<div class="chart-card"><div class="chart-title">SIP vs Lumpsum</div><div class="chart-sub">Investment type split</div><div class="chart-wrap-sm"><canvas id="ch-type"></canvas></div></div>';
+
+  h+='</div>';
+
+  /* Chart 3 - Category bars */
+  h+='<div class="card"><div class="ctitle" style="margin-bottom:14px;">Fund Category Breakdown</div><div style="height:'+Math.max(180,Object.keys(catMap).length*42)+'px;"><canvas id="ch-cat"></canvas></div></div>';
+
+  /* Chart 4 - Timeline */
+  var months=Object.keys(monthMap).sort();
+  if(months.length>1){
+    h+='<div class="card"><div class="ctitle" style="margin-bottom:4px;">Investment Timeline</div><div class="chart-sub" style="margin-bottom:14px;">Monthly investment amounts</div><div class="chart-wrap"><canvas id="ch-time"></canvas></div></div>';
+  }
+
+  set('pt-port-c',h);
+
+  /* Build charts after DOM ready */
+  setTimeout(function(){
+
+    /* Donut - Asset Allocation */
+    destroyChart('ch-alloc');
+    var aCtx=document.getElementById('ch-alloc');
+    if(aCtx){
+      CHARTS['ch-alloc']=new Chart(aCtx,{
+        type:'doughnut',
+        data:{labels:['Equity','Hybrid','Debt'],datasets:[{data:[eqP,hyP,dtP],backgroundColor:['#3b82f6','#22c55e','#f59e0b'],borderWidth:2,borderColor:'#fff'}]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Outfit',size:11},padding:12}},tooltip:{callbacks:{label:function(ctx){return ctx.label+': '+ctx.raw+'%';}}}}  }
+      });
+    }
+
+    /* Pie - SIP vs Lumpsum */
+    destroyChart('ch-type');
+    var tCtx=document.getElementById('ch-type');
+    if(tCtx){
+      CHARTS['ch-type']=new Chart(tCtx,{
+        type:'doughnut',
+        data:{labels:['SIP','Lumpsum'],datasets:[{data:[typeMap['SIP'],typeMap['Lumpsum']],backgroundColor:['#0e7490','#7c3aed'],borderWidth:2,borderColor:'#fff'}]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Outfit',size:11},padding:12}},tooltip:{callbacks:{label:function(ctx){return ctx.label+': '+fmt(ctx.raw);}}}}}
+      });
+    }
+
+    /* Horizontal Bar - Category */
+    destroyChart('ch-cat');
+    var cCtx=document.getElementById('ch-cat');
+    if(cCtx){
+      var catLabels=Object.keys(catMap);
+      var catVals=catLabels.map(function(k){return catMap[k];});
+      var catPcts=catVals.map(function(v){return total?Math.round(v/total*100):0;});
+      var catColors=catLabels.map(function(cat){
+        if(EQ_CATS.indexOf(cat)>=0) return '#3b82f6';
+        if(HY_CATS.indexOf(cat)>=0) return '#22c55e';
+        return '#f59e0b';
+      });
+      CHARTS['ch-cat']=new Chart(cCtx,{
+        type:'bar',
+        data:{labels:catLabels,datasets:[{data:catPcts,backgroundColor:catColors,borderRadius:6,borderSkipped:false}]},
+        options:{
+          indexAxis:'y',responsive:true,maintainAspectRatio:false,
+          plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return catLabels[ctx.dataIndex]+': '+fmt(catVals[ctx.dataIndex])+' ('+ctx.raw+'%)';}}}},
+          scales:{
+            x:{grid:{color:'#f5f5f5'},ticks:{font:{family:'Outfit',size:11},color:'#aaa',callback:function(v){return v+'%';}},border:{display:false},max:100},
+            y:{grid:{display:false},ticks:{font:{family:'Outfit',size:11},color:'#555'},border:{display:false}}
+          }
+        }
+      });
+    }
+
+    /* Bar - Timeline */
+    destroyChart('ch-time');
+    var tmCtx=document.getElementById('ch-time');
+    if(tmCtx&&months.length>1){
+      var tmVals=months.map(function(m){return monthMap[m];});
+      CHARTS['ch-time']=new Chart(tmCtx,{
+        type:'bar',
+        data:{labels:months,datasets:[{data:tmVals,backgroundColor:'#0e7490',borderRadius:6,borderSkipped:false}]},
+        options:{
+          responsive:true,maintainAspectRatio:false,
+          plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return fmt(ctx.raw);}}}},
+          scales:{
+            x:{grid:{display:false},ticks:{font:{family:'Outfit',size:10},color:'#aaa'},border:{display:false}},
+            y:{grid:{color:'#f5f5f5'},ticks:{font:{family:'Outfit',size:11},color:'#aaa',callback:function(v){return fmt(v);}},border:{display:false}}
+          }
+        }
+      });
+    }
+
+  },100);
+}
+
+/* RECOMMENDATIONS */
+function renderRec(c,invs){
+  var recs=[];
+  var age=getAge(c.dob)||0;
+  var cats=invs.map(function(i){return i.category;});
+  var uniqueCats=cats.filter(function(v,i,a){return a.indexOf(v)===i;});
+  var hasEq=cats.some(function(x){return EQ_CATS.indexOf(x)>=0;});
+  var hasDt=cats.some(function(x){return DT_CATS.indexOf(x)>=0;});
+  var hasMid=cats.indexOf('Mid Cap')>=0||cats.indexOf('Large & Mid Cap')>=0;
+  var activeSips=invs.filter(function(i){return i.type==='SIP'&&i.status==='Active';}).length;
+  var eq=0,total=0;
+  invs.forEach(function(i){total+=i.amount;if(EQ_CATS.indexOf(i.category)>=0)eq+=i.amount;});
+  var eqP=total?Math.round(eq/total*100):0;
+
+  if(c.kyc!=='Done') recs.push({l:'rh',t:'KYC Action Needed',d:'KYC status is '+c.kyc+'. Complete KYC to enable smooth investments and redemptions.'});
+  if(!c.nomName) recs.push({l:'rh',t:'No Nominee Added',d:'Add nominee details to secure the client\'s investments for their family.'});
+  if(!invs.length) recs.push({l:'rh',t:'No Investments Yet',d:'Client has no investments. Start with a SIP in a suitable fund category based on risk profile.'});
+  if(activeSips===0&&invs.length>0) recs.push({l:'rh',t:'No Active SIP',d:'Client has past investments but no active SIP. Regular SIPs build long-term wealth through rupee cost averaging.'});
+  if(age<50&&c.risk!=='Conservative'&&!hasEq) recs.push({l:'rh',t:'No Equity Exposure',d:'Client is '+age+' years old with '+c.risk+' risk profile. Equity is important for long-term wealth creation at this age.'});
+  if(age>55&&eqP>65) recs.push({l:'rh',t:'High Equity at Age '+age,d:eqP+'% in equity is high for age '+age+'. Consider gradually shifting to hybrid or debt for capital protection.'});
+  if(c.risk==='Aggressive'&&!hasMid) recs.push({l:'rm',t:'No Mid/Small Cap Exposure',d:'Aggressive profile without Mid or Small Cap funds. These can significantly enhance long-term returns.'});
+  if(c.risk==='Moderate'&&!hasEq) recs.push({l:'rm',t:'No Equity for Moderate Profile',d:'Moderate investors should have equity exposure. Consider Large Cap or Flexi Cap funds for growth.'});
+  if(uniqueCats.length===1&&invs.length>2) recs.push({l:'rm',t:'Concentrated Portfolio',d:'All investments in one category. Diversify across equity, hybrid, and debt for better risk management.'});
+  if(age>50&&!hasDt&&c.risk!=='Aggressive') recs.push({l:'rm',t:'No Debt Allocation',d:'At age '+age+', some debt or hybrid allocation provides stability and capital protection.'});
+  if(invs.length>0&&activeSips>0) recs.push({l:'rl',t:'Consider Annual Step-Up SIP',d:'Suggest increasing SIP by ₹500–₹1,000 each year. Small increases significantly boost the final corpus over time.'});
+  if(uniqueCats.length>=3) recs.push({l:'rl',t:'Good Diversification',d:'Portfolio is well spread across categories. Review annually and rebalance if allocation drifts significantly.'});
+
+  var h='<div class="card"><div class="ctitle" style="margin-bottom:14px;">Personalised Recommendations</div>';
+  if(!recs.length){
+    h+='<div class="empty"><div class="empty-ico">&#127775;</div><div class="empty-t">All good!</div><div class="empty-s">No major recommendations at this time.</div></div>';
+  } else {
+    h+='<div class="rlist">';
+    recs.forEach(function(r){
+      h+='<div class="ri '+r.l+'"><div class="rdot '+r.l+'"></div><div><div class="rtitle">'+r.t+'</div><div class="rdesc">'+r.d+'</div></div></div>';
+    });
+    h+='</div>';
+  }
+  h+='<p style="font-size:11px;color:var(--muted);margin-top:14px;font-weight:300;">&#9432; Based on age, risk profile and portfolio. Use professional judgement for specific fund recommendations.</p></div>';
+  set('pt-rec-c',h);
+}
+
+/* ACTIONS */
+function getActions(){
+  var acts=[];
+  CLIENTS.forEach(function(c){
+    var invs=INVESTMENTS.filter(function(i){return i.clientId===c.id;});
+    var age=getAge(c.dob)||0;
+    var activeSips=invs.filter(function(i){return i.type==='SIP'&&i.status==='Active';}).length;
+    var cats=invs.map(function(i){return i.category;});
+    var hasEq=cats.some(function(x){return EQ_CATS.indexOf(x)>=0;});
+    var eq=0,total=0;
+    invs.forEach(function(i){total+=i.amount;if(EQ_CATS.indexOf(i.category)>=0)eq+=i.amount;});
+    var eqP=total?Math.round(eq/total*100):0;
+    if(c.kyc!=='Done') acts.push({c:c,msg:'KYC '+c.kyc+' — action needed',lv:'high'});
+    if(!c.nomName) acts.push({c:c,msg:'No nominee added',lv:'high'});
+    if(activeSips===0) acts.push({c:c,msg:'No active SIP running',lv:'med'});
+    if(age<50&&c.risk!=='Conservative'&&!hasEq&&invs.length>0) acts.push({c:c,msg:'No equity exposure (age '+age+')',lv:'high'});
+    if(age>55&&eqP>65) acts.push({c:c,msg:'High equity ('+eqP+'%) at age '+age,lv:'med'});
+  });
+  return acts;
+}
+function renderActions(){
+  var acts=getActions();
+  el('abadge').textContent=acts.length;
+  var con=el('action-container');if(!con)return;
+  if(!acts.length){
+    con.innerHTML='<div class="empty"><div class="empty-ico">&#127775;</div><div class="empty-t">All good!</div><div class="empty-s">No actions required right now.</div></div>';
+    return;
+  }
+  var h='<div class="alist">';
+  acts.forEach(function(a){
+    var col=a.lv==='high'?'var(--red)':'var(--amber)';
+    h+='<div class="ai" onclick="openProf(\''+a.c.id+'\')">';
+    h+='<div class="adot" style="background:'+col+';"></div>';
+    h+='<div style="flex:1;"><div class="aname">'+a.c.name+'</div><div class="amsg">'+a.msg+'</div></div>';
+    h+='<div class="aid">'+a.c.id+'</div></div>';
+  });
+  h+='</div>';
+  con.innerHTML=h;
+}
+
+/* ADD INV FOR CURRENT CLIENT */
+function addInvForClient(){
+  if(!CUR)return;
+  gp('addinv');
+  fillInvDrop();
+  sv('inv-sel',CUR.id);
+  fillInvClient();
+}
+
+/* EDIT CLIENT */
+function openEdit(){
+  if(!CUR)return;
+  var c=CUR;
+  var h='<div class="g3">';
+  h+='<div class="fl"><label>Full Name</label><input type="text" id="ed-n" value="'+c.name+'"></div>';
+  h+='<div class="fl"><label>Mobile</label><input type="tel" id="ed-m" value="'+(c.mobile||'')+'"></div>';
+  h+='<div class="fl"><label>Email</label><input type="email" id="ed-e" value="'+(c.email||'')+'"></div>';
+  h+='<div class="fl"><label>Occupation</label><input type="text" id="ed-o" value="'+(c.occupation||'')+'"></div>';
+  h+='<div class="fl"><label>Risk Profile</label><select id="ed-r"><option '+(c.risk==='Conservative'?'selected':'')+'>Conservative</option><option '+(c.risk==='Moderate'?'selected':'')+'>Moderate</option><option '+(c.risk==='Aggressive'?'selected':'')+'>Aggressive</option></select></div>';
+  h+='<div class="fl"><label>KYC Status</label><select id="ed-k"><option '+(c.kyc==='Done'?'selected':'')+'>Done</option><option '+(c.kyc==='Pending'?'selected':'')+'>Pending</option><option '+(c.kyc==='Expired'?'selected':'')+'>Expired</option></select></div>';
+  h+='<div class="fl"><label>Bank Name</label><input type="text" id="ed-bank" value="'+(c.bankName||'')+'"></div>';
+  h+='<div class="fl"><label>Account No</label><input type="text" id="ed-acc" value="'+(c.accountNo||'')+'"></div>';
+  h+='<div class="fl"><label>IFSC</label><input type="text" id="ed-ifsc" value="'+(c.ifsc||'')+'"></div>';
+  h+='</div><div class="fl g1"><label>Notes</label><textarea id="ed-notes">'+(c.notes||'')+'</textarea></div>';
+  h+='<button class="btn btn-full" onclick="saveEdit()" style="margin-top:12px;">Save Changes</button>';
+  set('edit-body',h);
+  el('edit-modal').classList.add('open');
+}
+function saveEdit(){
+  if(!CUR)return;
+  var idx=CLIENTS.findIndex(function(x){return x.id===CUR.id;});
+  if(idx<0)return;
+  CLIENTS[idx].name=gv('ed-n')||CLIENTS[idx].name;
+  CLIENTS[idx].mobile=gv('ed-m');CLIENTS[idx].email=gv('ed-e');
+  CLIENTS[idx].occupation=gv('ed-o');CLIENTS[idx].risk=gv('ed-r');
+  CLIENTS[idx].kyc=gv('ed-k');CLIENTS[idx].bankName=gv('ed-bank');
+  CLIENTS[idx].accountNo=gv('ed-acc');CLIENTS[idx].ifsc=gv('ed-ifsc');
+  CLIENTS[idx].notes=gv('ed-notes');
+  CUR=CLIENTS[idx];
+  saveStorage();
+  closeM('edit-modal');
+  openProf(CUR.id);
+  refreshAll();
+}
+function closeM(id){var e=el(id);if(e)e.classList.remove('open');}
+
+/* SHEET */
+function pushClient(c){
+  var d={type:'client',id:c.id,name:c.name,dob:c.dob,age:getAge(c.dob),pan:c.pan,mobile:c.mobile,email:c.email,riskProfile:c.risk,kycStatus:c.kyc,bankName:c.bankName,accountNo:c.accountNo,ifsc:c.ifsc,nomineeName:c.nomName,nomineeRelation:c.nomRel,nomineeId:c.nomId,address:c.address,notes:c.notes,dateAdded:c.dateAdded};
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).catch(function(){});
+}
+function pushInv(i){
+  var d={type:'investment',date:i.date,clientId:i.clientId,clientName:i.clientName,investType:i.type,fundCategory:i.category,amount:i.amount,startDate:i.startDate,status:i.status,notes:i.notes};
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).catch(function(){});
+}
+function openSheet(){window.open('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit','_blank');}
+
+/* REFRESH ALL */
+function refreshAll(){
+  renderDash();renderActions();renderGrid(CLIENTS);
+  var cnt=getActions().length;
+  el('abadge').textContent=cnt;
+  var saEl=el('s-act');if(saEl)saEl.textContent=cnt;
+}
+</script>
+</body>
+</html>
