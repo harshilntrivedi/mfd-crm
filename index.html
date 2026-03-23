@@ -84,15 +84,21 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
 .ptitle{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;letter-spacing:-0.5px;line-height:1.1;}
 .psub{font-size:12px;color:var(--muted);font-weight:300;margin-top:4px;}
 
-/* STATS */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
-@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr);}}
+/* STATS - 6 cards */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr);}}
 .sc{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;transition:all 0.2s;}
 .sc:hover{box-shadow:var(--shadow);transform:translateY(-1px);}
 .sc-ico{font-size:20px;margin-bottom:8px;}
 .sc-val{font-size:26px;font-weight:700;letter-spacing:-1px;line-height:1;}
 .sc-lbl{font-size:12px;color:var(--muted);margin-top:3px;font-weight:300;}
 .sc-sub{font-size:11px;color:var(--green);margin-top:5px;font-weight:500;}
+.sc.featured{background:var(--ink);border-color:var(--ink);}
+.sc.featured .sc-val{color:#fff;}
+.sc.featured .sc-lbl{color:rgba(255,255,255,0.5);}
+.sc.featured .sc-sub{color:rgba(255,255,255,0.4);}
+.sc.featured .sc-ico{filter:grayscale(1) brightness(5);}
 
 /* CARDS */
 .card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px;}
@@ -109,15 +115,17 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
 .btn-out{background:transparent;border:1.5px solid var(--border);color:var(--muted);}
 .btn-out:hover{border-color:var(--ink);color:var(--ink);background:transparent;}
 .btn-full{width:100%;justify-content:center;padding:13px;}
-.btn-red{background:var(--red-light);color:var(--red);border:none;}
+.btn-amber{background:var(--amber-light);color:var(--amber);border:none;}
+.btn-amber:hover{background:#fde68a;}
 .brow{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap;}
 
 /* FORM */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:13px;}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:13px;}
 .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:13px;}
 .g1{margin-bottom:13px;}
-@media(max-width:620px){.g3{grid-template-columns:repeat(2,1fr);}.g2{grid-template-columns:1fr;}}
-@media(max-width:380px){.g3{grid-template-columns:1fr;}}
+@media(max-width:700px){.g4{grid-template-columns:repeat(2,1fr);}.g3{grid-template-columns:repeat(2,1fr);}.g2{grid-template-columns:1fr;}}
+@media(max-width:400px){.g4,.g3{grid-template-columns:1fr;}}
 .fl label{display:block;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
 .fl input,.fl select,.fl textarea{width:100%;padding:9px 12px;font-family:'Outfit',sans-serif;font-size:14px;color:var(--ink);border:1.5px solid var(--border);border-radius:9px;background:var(--bg2);outline:none;transition:all 0.2s;}
 .fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--ink);background:#fff;}
@@ -132,7 +140,7 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
 .sinput{flex:1;min-width:180px;padding:9px 13px;font-family:'Outfit',sans-serif;font-size:14px;border:1.5px solid var(--border);border-radius:9px;background:#fff;outline:none;transition:all 0.2s;}
 .sinput:focus{border-color:var(--ink);}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:11px;}
-.cc{background:#fff;border:1px solid var(--border);border-radius:13px;padding:16px;cursor:pointer;transition:all 0.2s;position:relative;}
+.cc{background:#fff;border:1px solid var(--border);border-radius:13px;padding:16px;cursor:pointer;transition:all 0.2s;}
 .cc:hover{box-shadow:var(--shadow);border-color:var(--light);transform:translateY(-1px);}
 .cc-id{font-size:10px;font-weight:600;letter-spacing:2px;color:var(--teal);margin-bottom:5px;}
 .cc-name{font-size:15px;font-weight:600;margin-bottom:3px;}
@@ -184,19 +192,10 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
 .charts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px;}
 @media(max-width:700px){.charts-grid{grid-template-columns:1fr;}}
 .chart-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;}
-.chart-title{font-size:13px;font-weight:600;margin-bottom:4px;}
-.chart-sub{font-size:11px;color:var(--muted);font-weight:300;margin-bottom:16px;}
+.chart-title{font-size:13px;font-weight:600;margin-bottom:3px;}
+.chart-sub{font-size:11px;color:var(--muted);font-weight:300;margin-bottom:14px;}
 .chart-wrap{position:relative;height:220px;}
-.chart-wrap-sm{position:relative;height:180px;}
-
-/* ALLOC BARS */
-.abar-row{display:flex;flex-direction:column;gap:10px;}
-.abar-item{display:flex;align-items:center;gap:10px;}
-.abar-label{font-size:12px;font-weight:500;width:130px;flex-shrink:0;}
-.abar-track{flex:1;height:8px;background:var(--border);border-radius:8px;overflow:hidden;}
-.abar-fill{height:100%;border-radius:8px;transition:width 0.7s ease;}
-.abar-pct{font-size:12px;font-weight:600;width:36px;text-align:right;flex-shrink:0;}
-.abar-amt{font-size:11px;color:var(--muted);width:60px;text-align:right;flex-shrink:0;}
+.chart-wrap-sm{position:relative;height:190px;}
 
 /* ALLOC SUMMARY */
 .alloc-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
@@ -206,7 +205,7 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
 .as-bar{height:5px;border-radius:5px;background:var(--border);margin-top:8px;overflow:hidden;}
 .as-fill{height:100%;border-radius:5px;}
 
-/* RECOMMENDATIONS */
+/* RECS */
 .rlist{display:flex;flex-direction:column;gap:9px;}
 .ri{display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border-radius:11px;border:1px solid var(--border);}
 .ri.rh{background:#fff5f5;border-color:#fecaca;}
@@ -243,13 +242,13 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
 /* MODAL */
 .mbg{position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;}
 .mbg.open{display:flex;}
-.modal{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);}
+.modal{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);}
 .mhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
 .mtitle{font-size:15px;font-weight:600;}
 .mclose{width:30px;height:30px;border:none;background:var(--bg2);border-radius:7px;cursor:pointer;font-size:15px;transition:all 0.2s;}
 .mclose:hover{background:var(--border);}
 
-/* INV SEARCH INFO */
+/* CLIENT INFO BOX */
 .clinfobox{background:var(--teal-light);border:1px solid var(--teal-border);border-radius:11px;padding:13px 15px;margin-bottom:14px;display:none;}
 .clinfobox-lbl{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:5px;}
 .clinfobox-name{font-size:15px;font-weight:600;}
@@ -267,8 +266,7 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
     <div class="ltitle">Client CRM</div>
     <div class="lsub">Trivedi Harshil Nileshbhai</div>
     <div class="larn">ARN 325735 &bull; AMFI Registered Mutual Fund Distributor</div>
-    <input type="password" id="pwd" class="linput" placeholder="&#9679;&#9679;&#9679;&#9679;"
-      onkeydown="if(event.key==='Enter') doLogin()">
+    <input type="password" id="pwd" class="linput" placeholder="&#9679;&#9679;&#9679;&#9679;" onkeydown="if(event.key==='Enter') doLogin()">
     <button class="lbtn" onclick="doLogin()">Access CRM &rarr;</button>
     <div class="lerr" id="lerr">&#10060; Incorrect password</div>
     <div class="lhint">Your secure client management portal</div>
@@ -278,8 +276,6 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
 
 <!-- APP -->
 <div id="app">
-
-  <!-- TOP NAV -->
   <div class="topnav">
     <div class="tnbrand">
       <div class="tnlogo">&#128200;</div>
@@ -292,8 +288,6 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
   </div>
 
   <div class="layout">
-
-    <!-- SIDEBAR -->
     <div class="sidebar">
       <div class="sg">Overview</div>
       <button class="si active" id="sn-dashboard" onclick="gp('dashboard')"><span class="ico">&#127968;</span>Dashboard</button>
@@ -304,10 +298,9 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
       <div class="sg">Investments</div>
       <button class="si" id="sn-addinv" onclick="gp('addinv')"><span class="ico">&#128200;</span>Add Investment</button>
       <div class="sg">Data</div>
-      <button class="si" id="sn-sheet" onclick="openSheet()"><span class="ico">&#128196;</span>Google Sheet</button>
+      <button class="si" onclick="openSheet()"><span class="ico">&#128196;</span>Google Sheet</button>
     </div>
 
-    <!-- MAIN -->
     <div class="main">
 
       <!-- DASHBOARD -->
@@ -317,10 +310,42 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
           <button class="btn" onclick="gp('addclient')">&#10133; Add Client</button>
         </div>
         <div class="stats">
-          <div class="sc" onclick="gp('clients')"><div class="sc-ico">&#128100;</div><div class="sc-val" id="s-total">0</div><div class="sc-lbl">Total Clients</div><div class="sc-sub" id="s-total-sub">Getting started</div></div>
-          <div class="sc" onclick="gp('clients')"><div class="sc-ico">&#128200;</div><div class="sc-val" id="s-sip">0</div><div class="sc-lbl">Active SIPs</div><div class="sc-sub">Across all clients</div></div>
-          <div class="sc" onclick="gp('actions')"><div class="sc-ico">&#128308;</div><div class="sc-val" id="s-act">0</div><div class="sc-lbl">Action Required</div><div class="sc-sub">Needs attention</div></div>
-          <div class="sc" onclick="gp('clients')"><div class="sc-ico">&#9989;</div><div class="sc-val" id="s-kyc">0</div><div class="sc-lbl">KYC Done</div><div class="sc-sub">Verified clients</div></div>
+          <div class="sc featured" onclick="gp('clients')">
+            <div class="sc-ico">&#128200;</div>
+            <div class="sc-val" id="s-aum">&#8377;0</div>
+            <div class="sc-lbl">Total AUM</div>
+            <div class="sc-sub" id="s-aum-sub">All investments</div>
+          </div>
+          <div class="sc" onclick="gp('clients')">
+            <div class="sc-ico">&#128100;</div>
+            <div class="sc-val" id="s-total">0</div>
+            <div class="sc-lbl">Total Clients</div>
+            <div class="sc-sub" id="s-total-sub">Registered</div>
+          </div>
+          <div class="sc" onclick="gp('clients')">
+            <div class="sc-ico">&#9989;</div>
+            <div class="sc-val" id="s-active">0</div>
+            <div class="sc-lbl">Active Clients</div>
+            <div class="sc-sub">With active SIP</div>
+          </div>
+          <div class="sc" onclick="gp('clients')">
+            <div class="sc-ico">&#128200;</div>
+            <div class="sc-val" id="s-sip">0</div>
+            <div class="sc-lbl">Active SIPs</div>
+            <div class="sc-sub">Running monthly</div>
+          </div>
+          <div class="sc" onclick="gp('actions')">
+            <div class="sc-ico">&#128308;</div>
+            <div class="sc-val" id="s-act">0</div>
+            <div class="sc-lbl">Action Required</div>
+            <div class="sc-sub">Needs attention</div>
+          </div>
+          <div class="sc" onclick="gp('clients')">
+            <div class="sc-ico">&#9989;</div>
+            <div class="sc-val" id="s-kyc">0</div>
+            <div class="sc-lbl">KYC Done</div>
+            <div class="sc-sub">Verified clients</div>
+          </div>
         </div>
         <div class="card">
           <div class="chd"><div><div class="ctitle">Recent Clients</div><div class="csub">Last added</div></div><button class="btn btn-out btn-sm" onclick="gp('clients')">View All</button></div>
@@ -361,7 +386,7 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
           <div class="sdiv">&#128100; Personal Details</div>
           <div class="g3">
             <div class="fl"><label>Full Name *</label><input type="text" id="ac-n" placeholder="Name as per PAN"></div>
-            <div class="fl"><label>Date of Birth *<span class="autotag">→ AGE AUTO</span></label><input type="date" id="ac-dob" onchange="calcAge('ac-dob','ac-age')"></div>
+            <div class="fl"><label>Date of Birth *<span class="autotag">&#8594; AGE AUTO</span></label><input type="date" id="ac-dob" onchange="calcAge('ac-dob','ac-age')"></div>
             <div class="fl"><label>Age</label><input type="text" id="ac-age" readonly placeholder="Auto calculated"></div>
             <div class="fl"><label>PAN Number *</label><input type="text" id="ac-pan" placeholder="ABCDE1234F" maxlength="10" oninput="this.value=this.value.toUpperCase()"></div>
             <div class="fl"><label>Mobile *</label><input type="tel" id="ac-mob" placeholder="+91 98765 43210"></div>
@@ -375,18 +400,23 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
             </div>
           </div>
           <div class="g1"><div class="fl"><label>Address</label><textarea id="ac-addr" placeholder="Full address"></textarea></div></div>
+
           <div class="sdiv">&#127981; Bank Details</div>
           <div class="g3">
             <div class="fl"><label>Bank Name</label><input type="text" id="ac-bank" placeholder="e.g. HDFC Bank"></div>
             <div class="fl"><label>Account Number</label><input type="text" id="ac-acc" placeholder="Account number"></div>
             <div class="fl"><label>IFSC Code</label><input type="text" id="ac-ifsc" placeholder="HDFC0001234" oninput="this.value=this.value.toUpperCase()"></div>
           </div>
+
           <div class="sdiv">&#128101; Nominee Details</div>
-          <div class="g3">
-            <div class="fl"><label>Nominee Name</label><input type="text" id="ac-nn" placeholder="Nominee full name"></div>
+          <div class="g4">
+            <div class="fl"><label>Nominee Name</label><input type="text" id="ac-nn" placeholder="Full name"></div>
             <div class="fl"><label>Relation</label><input type="text" id="ac-nr" placeholder="e.g. Spouse, Son"></div>
+            <div class="fl"><label>Date of Birth<span class="autotag">&#8594; AGE AUTO</span></label><input type="date" id="ac-ndob" onchange="calcAge('ac-ndob','ac-nage')"></div>
+            <div class="fl"><label>Nominee Age</label><input type="text" id="ac-nage" readonly placeholder="Auto calculated"></div>
             <div class="fl"><label>PAN / Aadhaar Last 4</label><input type="text" id="ac-nid" placeholder="Last 4 digits" maxlength="10"></div>
           </div>
+
           <div class="sdiv">&#128203; Notes</div>
           <div class="g1"><div class="fl"><textarea id="ac-notes" placeholder="Any additional notes..."></textarea></div></div>
           <div class="brow">
@@ -439,18 +469,19 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
                 </optgroup>
               </select>
             </div>
+            <div class="fl"><label>Fund Name</label><input type="text" id="inv-fname" placeholder="e.g. Mirae Asset Large Cap Fund"></div>
             <div class="fl"><label>Amount (&#8377;) *</label><input type="number" id="inv-amt" placeholder="e.g. 10000"></div>
             <div class="fl"><label>Start Date *</label><input type="date" id="inv-date"></div>
             <div class="fl"><label>Status</label>
               <select id="inv-status"><option value="Active">Active</option><option value="Paused">Paused</option><option value="Stopped">Stopped</option></select>
             </div>
-            <div class="fl"><label>Notes</label><input type="text" id="inv-notes" placeholder="Optional"></div>
           </div>
+          <div class="g1"><div class="fl"><label>Notes</label><input type="text" id="inv-notes" placeholder="Optional notes"></div></div>
           <div class="brow">
             <button class="btn btn-out" onclick="clearInv()">Clear</button>
             <button class="btn btn-full" onclick="saveInv()">&#9989; Save Investment &rarr;</button>
           </div>
-          <div id="inv-status-msg" style="margin-top:10px;"></div>
+          <div id="inv-msg" style="margin-top:10px;"></div>
         </div>
       </div>
 
@@ -497,14 +528,21 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-h
     <button class="mnbtn" id="mn-addinv" onclick="gp('addinv')"><span class="mi">&#128200;</span>Invest</button>
     <button class="mnbtn" id="mn-actions" onclick="gp('actions')"><span class="mi">&#128308;</span>Actions</button>
   </div>
-
 </div>
 
-<!-- EDIT MODAL -->
+<!-- EDIT CLIENT MODAL -->
 <div class="mbg" id="edit-modal">
   <div class="modal">
     <div class="mhd"><div class="mtitle">Edit Client</div><button class="mclose" onclick="closeM('edit-modal')">&#10005;</button></div>
     <div id="edit-body"></div>
+  </div>
+</div>
+
+<!-- EDIT INVESTMENT MODAL -->
+<div class="mbg" id="editinv-modal">
+  <div class="modal">
+    <div class="mhd"><div class="mtitle">Edit Investment</div><button class="mclose" onclick="closeM('editinv-modal')">&#10005;</button></div>
+    <div id="editinv-body"></div>
   </div>
 </div>
 <script>
@@ -515,14 +553,13 @@ var CLIENTS=[];
 var INVESTMENTS=[];
 var CUR=null;
 var CHARTS={};
+var EDIT_INV_ID=null;
 
-/* CHART COLORS */
-var CHART_COLORS=['#0e7490','#2563eb','#7c3aed','#16a34a','#d97706','#dc2626','#0891b2','#4f46e5','#9333ea','#15803d','#b45309','#b91c1c'];
 var EQ_CATS=['Large Cap','Mid Cap','Small Cap','Large & Mid Cap','Multi Cap','Flexi Cap','Focused Fund','Sectoral / Thematic','Aggressive Hybrid'];
 var HY_CATS=['Balanced Advantage','Conservative Hybrid','Multi Asset Allocation'];
 var DT_CATS=['Liquid','Money Market','Short Duration','Corporate Bond','Dynamic Bond','NCD','Fixed Deposit','PPF'];
 
-/* HELPERS */
+/* ── HELPERS ── */
 function fmt(n){
   if(!n||isNaN(n)) return '\u20B90';
   if(n>=1e7) return '\u20B9'+(n/1e7).toFixed(2)+' Cr';
@@ -534,7 +571,6 @@ function gv(id){var e=document.getElementById(id);return e?e.value.trim():'';}
 function sv(id,v){var e=document.getElementById(id);if(e)e.value=v;}
 function el(id){return document.getElementById(id);}
 function set(id,html){var e=el(id);if(e)e.innerHTML=html;}
-
 function genId(){
   var nums=CLIENTS.map(function(c){var m=c.id&&c.id.match(/INV(\d+)/);return m?parseInt(m[1]):0;});
   var max=nums.length?Math.max.apply(null,nums):0;
@@ -553,7 +589,7 @@ function getAge(dob){
   if(!dob) return null;
   var t=new Date(),b=new Date(dob),age=t.getFullYear()-b.getFullYear();
   if(t.getMonth()<b.getMonth()||(t.getMonth()===b.getMonth()&&t.getDate()<b.getDate())) age--;
-  return age;
+  return age>=0?age:null;
 }
 function riskTag(r){
   if(r==='Conservative') return '<span class="tag tc">Conservative</span>';
@@ -566,20 +602,19 @@ function kycTag(k){
 }
 function destroyChart(id){if(CHARTS[id]){CHARTS[id].destroy();delete CHARTS[id];}}
 
-/* CLOCK */
+/* ── CLOCK ── */
 function updateClock(){
   var now=new Date(),mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],da=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   var h=now.getHours(),m=now.getMinutes(),ap=h>=12?'PM':'AM';
   h=h%12;if(h===0)h=12;m=m<10?'0'+m:''+m;
-  var tcEl=el('tclock');if(tcEl)tcEl.textContent=da[now.getDay()]+', '+now.getDate()+' '+mo[now.getMonth()]+' | '+h+':'+m+' '+ap;
-  var grEl=el('greet');if(grEl)grEl.textContent=now.getHours()<12?'Morning':now.getHours()<17?'Afternoon':'Evening';
+  var tc=el('tclock');if(tc)tc.textContent=da[now.getDay()]+', '+now.getDate()+' '+mo[now.getMonth()]+' | '+h+':'+m+' '+ap;
+  var gr=el('greet');if(gr)gr.textContent=now.getHours()<12?'Morning':now.getHours()<17?'Afternoon':'Evening';
 }
 updateClock();setInterval(updateClock,1000);
 
-/* PASSWORD */
+/* ── LOGIN ── */
 function doLogin(){
-  var v=gv('pwd');
-  if(v==='1998'){
+  if(gv('pwd')==='1998'){
     el('login').style.display='none';
     el('app').style.display='block';
     el('lerr').style.display='none';
@@ -598,19 +633,19 @@ function doLogout(){
   sv('pwd','');
 }
 
-/* STORAGE */
+/* ── STORAGE ── */
 function saveStorage(){
   try{localStorage.setItem('crm_c',JSON.stringify(CLIENTS));localStorage.setItem('crm_i',JSON.stringify(INVESTMENTS));}catch(e){}
 }
 function loadStorage(){
   try{
     var c=localStorage.getItem('crm_c'),i=localStorage.getItem('crm_i');
-    if(c)CLIENTS=JSON.parse(c);
-    if(i)INVESTMENTS=JSON.parse(i);
+    if(c) CLIENTS=JSON.parse(c);
+    if(i) INVESTMENTS=JSON.parse(i);
   }catch(e){CLIENTS=[];INVESTMENTS=[];}
 }
 
-/* PANELS */
+/* ── PANELS ── */
 function gp(name){
   var panels=['dashboard','actions','clients','addclient','addinv','profile'];
   panels.forEach(function(p){var e=el('p-'+p);if(e)e.classList.toggle('active',p===name);});
@@ -620,34 +655,46 @@ function gp(name){
     if(sb)sb.classList.toggle('active',n===name);
     if(mb)mb.classList.toggle('active',n===name);
   });
-  if(name==='dashboard')renderDash();
-  if(name==='clients')renderGrid(CLIENTS);
-  if(name==='actions')renderActions();
-  if(name==='addinv')fillInvDrop();
+  if(name==='dashboard') renderDash();
+  if(name==='clients') renderGrid(CLIENTS);
+  if(name==='actions') renderActions();
+  if(name==='addinv') fillInvDrop();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-/* AGE CALC */
+/* ── AGE CALC ── */
 function calcAge(dobId,ageId){
   var dob=gv(dobId);
   if(dob){var a=getAge(dob);sv(ageId,a!==null?a+' years':'');}
 }
 
-/* DASHBOARD */
+/* ── DASHBOARD ── */
 function renderDash(){
   var total=CLIENTS.length;
-  var sips=INVESTMENTS.filter(function(i){return i.type==='SIP'&&i.status==='Active';}).length;
+  var activeSips=INVESTMENTS.filter(function(i){return i.type==='SIP'&&i.status==='Active';}).length;
   var kyc=CLIENTS.filter(function(c){return c.kyc==='Done';}).length;
   var acts=getActions();
-  sv('s-total',total);sv('s-sip',sips);sv('s-act',acts.length);sv('s-kyc',kyc);
+  var aum=INVESTMENTS.reduce(function(s,i){return s+i.amount;},0);
+  var activeClients=CLIENTS.filter(function(c){
+    return INVESTMENTS.some(function(i){return i.clientId===c.id&&i.type==='SIP'&&i.status==='Active';});
+  }).length;
+
+  sv('s-aum',fmt(aum));
+  sv('s-total',total);
+  sv('s-active',activeClients);
+  sv('s-sip',activeSips);
+  sv('s-act',acts.length);
+  sv('s-kyc',kyc);
   el('abadge').textContent=acts.length;
-  var gsEl=el('greet-sub');
-  if(gsEl)gsEl.textContent=total+' client'+(total!==1?'s':'')+' \u2022 '+sips+' active SIP'+(sips!==1?'s':'')+' \u2022 '+acts.length+' action'+(acts.length!==1?'s':'')+' needed';
-  var stEl=el('s-total-sub');if(stEl)stEl.textContent=total>0?total+' registered':'Add first client';
-  var recent=CLIENTS.slice(-5).reverse();
-  var rlEl=el('recent-list');
+  var gs=el('greet-sub');
+  if(gs) gs.textContent=total+' client'+(total!==1?'s':'')+' \u2022 '+activeSips+' active SIP'+(activeSips!==1?'s':'')+' \u2022 '+acts.length+' action'+(acts.length!==1?'s':'')+' needed';
+  var st=el('s-total-sub');if(st)st.textContent=total>0?total+' registered':'Add first client';
+  var st2=el('s-aum-sub');if(st2)st2.textContent='Across '+total+' client'+(total!==1?'s':'');
+
+  var recent=CLIENTS.slice(-6).reverse();
+  var rl=el('recent-list');
   if(!recent.length){
-    rlEl.innerHTML='<div class="empty"><div class="empty-ico">&#128100;</div><div class="empty-t">No clients yet</div><div class="empty-s">Add your first client to get started</div><button class="btn" onclick="gp(\'addclient\')">&#10133; Add First Client</button></div>';
+    rl.innerHTML='<div class="empty"><div class="empty-ico">&#128100;</div><div class="empty-t">No clients yet</div><div class="empty-s">Add your first client to get started</div><button class="btn" onclick="gp(\'addclient\')">&#10133; Add First Client</button></div>';
     return;
   }
   var h='<div style="overflow-x:auto;"><table class="itable"><thead><tr><th>ID</th><th>Name</th><th>Risk</th><th>KYC</th><th></th></tr></thead><tbody>';
@@ -658,15 +705,15 @@ function renderDash(){
     h+='<td><button class="btn btn-sm btn-out" onclick="openProf(\''+c.id+'\')">View</button></td></tr>';
   });
   h+='</tbody></table></div>';
-  rlEl.innerHTML=h;
+  rl.innerHTML=h;
 }
 
-/* CLIENT GRID */
+/* ── CLIENT GRID ── */
 function renderGrid(list){
-  var csEl=el('clients-sub');if(csEl)csEl.textContent=list.length+' client'+(list.length!==1?'s':'');
+  var cs=el('clients-sub');if(cs)cs.textContent=list.length+' client'+(list.length!==1?'s':'');
   var cg=el('cgrid');if(!cg)return;
   if(!list.length){
-    cg.innerHTML='<div class="empty" style="grid-column:1/-1;"><div class="empty-ico">&#128100;</div><div class="empty-t">No clients found</div><div class="empty-s">Try a different search or add a new client</div><button class="btn" onclick="gp(\'addclient\')">&#10133; Add Client</button></div>';
+    cg.innerHTML='<div class="empty" style="grid-column:1/-1;"><div class="empty-ico">&#128100;</div><div class="empty-t">No clients found</div><div class="empty-s">Try different search or add a new client</div><button class="btn" onclick="gp(\'addclient\')">&#10133; Add Client</button></div>';
     return;
   }
   var h='';
@@ -686,34 +733,37 @@ function filterC(){
   var q=gv('search-in').toLowerCase();
   if(!q){renderGrid(CLIENTS);return;}
   renderGrid(CLIENTS.filter(function(c){
-    return (c.name&&c.name.toLowerCase().includes(q))||
-           (c.id&&c.id.toLowerCase().includes(q))||
-           (c.pan&&c.pan.toLowerCase().includes(q))||
-           (c.mobile&&c.mobile.includes(q));
+    return (c.name&&c.name.toLowerCase().includes(q))||(c.id&&c.id.toLowerCase().includes(q))||(c.pan&&c.pan.toLowerCase().includes(q))||(c.mobile&&c.mobile.includes(q));
   }));
 }
 
-/* SAVE CLIENT */
+/* ── SAVE CLIENT ── */
 function saveClient(){
   var name=gv('ac-n'),mob=gv('ac-mob'),risk=gv('ac-risk'),kyc=gv('ac-kyc');
   if(!name||!mob||!risk||!kyc){alert('Please fill: Name, Mobile, Risk Profile and KYC Status');return;}
   var id=genId();
-  var dob=gv('ac-dob');
-  var c={id:id,name:name,dob:dob,pan:gv('ac-pan'),mobile:mob,email:gv('ac-em'),occupation:gv('ac-occ'),risk:risk,kyc:kyc,address:gv('ac-addr'),bankName:gv('ac-bank'),accountNo:gv('ac-acc'),ifsc:gv('ac-ifsc'),nomName:gv('ac-nn'),nomRel:gv('ac-nr'),nomId:gv('ac-nid'),notes:gv('ac-notes'),dateAdded:today()};
+  var c={
+    id:id,name:name,dob:gv('ac-dob'),pan:gv('ac-pan'),mobile:mob,
+    email:gv('ac-em'),occupation:gv('ac-occ'),risk:risk,kyc:kyc,
+    address:gv('ac-addr'),bankName:gv('ac-bank'),accountNo:gv('ac-acc'),
+    ifsc:gv('ac-ifsc'),nomName:gv('ac-nn'),nomRel:gv('ac-nr'),
+    nomDob:gv('ac-ndob'),nomId:gv('ac-nid'),
+    notes:gv('ac-notes'),dateAdded:today()
+  };
   CLIENTS.push(c);
   saveStorage();
   pushClient(c);
-  var acEl=el('ac-status');if(acEl)acEl.innerHTML='<span class="st st-ok">&#9989; Client '+id+' saved successfully!</span>';
+  var s=el('ac-status');if(s)s.innerHTML='<span class="st st-ok">&#9989; Client '+id+' saved!</span>';
   clearAC();
   refreshAll();
   setTimeout(function(){var e=el('ac-status');if(e)e.innerHTML='';gp('clients');},2000);
 }
 function clearAC(){
-  ['ac-n','ac-dob','ac-age','ac-pan','ac-mob','ac-em','ac-occ','ac-addr','ac-bank','ac-acc','ac-ifsc','ac-nn','ac-nr','ac-nid','ac-notes'].forEach(function(id){sv(id,'');});
+  ['ac-n','ac-dob','ac-age','ac-pan','ac-mob','ac-em','ac-occ','ac-addr','ac-bank','ac-acc','ac-ifsc','ac-nn','ac-nr','ac-ndob','ac-nage','ac-nid','ac-notes'].forEach(function(id){sv(id,'');});
   sv('ac-risk','');sv('ac-kyc','');
 }
 
-/* SAVE INVESTMENT */
+/* ── SAVE INVESTMENT ── */
 function fillInvDrop(){
   var s=el('inv-sel');if(!s)return;
   s.innerHTML='<option value="">— Select client —</option>';
@@ -725,12 +775,12 @@ function srchInv(){
   var q=gv('inv-srch').toLowerCase();
   var s=el('inv-sel');if(!s)return;
   s.innerHTML='<option value="">— Select client —</option>';
-  var f=CLIENTS.filter(function(c){return(c.name&&c.name.toLowerCase().includes(q))||(c.id&&c.id.toLowerCase().includes(q))||(c.pan&&c.pan.toLowerCase().includes(q));});
-  f.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.id+' \u2014 '+c.name;s.appendChild(o);});
+  CLIENTS.filter(function(c){
+    return (c.name&&c.name.toLowerCase().includes(q))||(c.id&&c.id.toLowerCase().includes(q))||(c.pan&&c.pan.toLowerCase().includes(q));
+  }).forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.id+' \u2014 '+c.name;s.appendChild(o);});
 }
 function fillInvClient(){
-  var id=gv('inv-sel');
-  var box=el('cinfobox');if(!box)return;
+  var id=gv('inv-sel'),box=el('cinfobox');if(!box)return;
   if(!id){box.style.display='none';return;}
   var c=CLIENTS.find(function(x){return x.id===id;});
   if(!c){box.style.display='none';return;}
@@ -741,33 +791,78 @@ function fillInvClient(){
 function saveInv(){
   var cid=gv('inv-sel'),type=gv('inv-type'),cat=gv('inv-cat'),amt=gv('inv-amt'),date=gv('inv-date');
   if(!cid){alert('Please select a client');return;}
-  if(!type||!cat||!amt){alert('Please fill Investment Type, Category and Amount');return;}
+  if(!type||!cat||!amt){alert('Please fill Type, Category and Amount');return;}
   var c=CLIENTS.find(function(x){return x.id===cid;});
-  var inv={id:'I'+Date.now(),date:today(),clientId:cid,clientName:c?c.name:'',type:type,category:cat,amount:parseFloat(amt),startDate:date,status:gv('inv-status')||'Active',notes:gv('inv-notes')};
+  var inv={
+    id:'I'+Date.now(),date:today(),clientId:cid,clientName:c?c.name:'',
+    type:type,category:cat,fundName:gv('inv-fname'),
+    amount:parseFloat(amt),startDate:date,
+    status:gv('inv-status')||'Active',notes:gv('inv-notes')
+  };
   INVESTMENTS.push(inv);
   saveStorage();
   pushInv(inv);
-  var smEl=el('inv-status-msg');if(smEl)smEl.innerHTML='<span class="st st-ok">&#9989; Investment saved for '+(c?c.name:'client')+'!</span>';
+  var m=el('inv-msg');if(m)m.innerHTML='<span class="st st-ok">&#9989; Investment saved for '+(c?c.name:'client')+'!</span>';
   clearInv();
   refreshAll();
-  setTimeout(function(){var e=el('inv-status-msg');if(e)e.innerHTML='';},2500);
+  setTimeout(function(){var e=el('inv-msg');if(e)e.innerHTML='';},2500);
 }
 function clearInv(){
-  sv('inv-srch','');sv('inv-sel','');sv('inv-type','');sv('inv-cat','');sv('inv-amt','');sv('inv-notes','');sv('inv-status','Active');
+  sv('inv-srch','');sv('inv-sel','');sv('inv-type','');sv('inv-cat','');
+  sv('inv-fname','');sv('inv-amt','');sv('inv-notes','');sv('inv-status','Active');
   var box=el('cinfobox');if(box)box.style.display='none';
 }
 
-/* PROFILE */
+/* ── EDIT INVESTMENT ── */
+function openEditInv(invId){
+  var inv=INVESTMENTS.find(function(x){return x.id===invId;});
+  if(!inv)return;
+  EDIT_INV_ID=invId;
+  var h='<div class="g3">';
+  h+='<div class="fl"><label>Investment Type</label><select id="ei-type"><option value="SIP" '+(inv.type==='SIP'?'selected':'')+'>SIP (Monthly)</option><option value="Lumpsum" '+(inv.type==='Lumpsum'?'selected':'')+'>Lumpsum</option></select></div>';
+  h+='<div class="fl"><label>Fund Category</label><select id="ei-cat">';
+  var cats=['Large Cap','Mid Cap','Small Cap','Large & Mid Cap','Multi Cap','Flexi Cap','Focused Fund','Sectoral / Thematic','Aggressive Hybrid','Balanced Advantage','Conservative Hybrid','Multi Asset Allocation','Liquid','Money Market','Short Duration','Corporate Bond','Dynamic Bond','NCD','PPF','Fixed Deposit','Other'];
+  cats.forEach(function(cat){h+='<option value="'+cat+'" '+(inv.category===cat?'selected':'')+'>'+cat+'</option>';});
+  h+='</select></div>';
+  h+='<div class="fl"><label>Fund Name</label><input type="text" id="ei-fname" value="'+(inv.fundName||'')+'" placeholder="Fund name"></div>';
+  h+='<div class="fl"><label>Amount (&#8377;)</label><input type="number" id="ei-amt" value="'+inv.amount+'"></div>';
+  h+='<div class="fl"><label>Start Date</label><input type="date" id="ei-date" value="'+(inv.startDate||'')+'"></div>';
+  h+='<div class="fl"><label>Status</label><select id="ei-status"><option '+(inv.status==='Active'?'selected':'')+'>Active</option><option '+(inv.status==='Paused'?'selected':'')+'>Paused</option><option '+(inv.status==='Stopped'?'selected':'')+'>Stopped</option></select></div>';
+  h+='</div>';
+  h+='<div class="fl g1"><label>Notes</label><input type="text" id="ei-notes" value="'+(inv.notes||'')+'" placeholder="Notes"></div>';
+  h+='<button class="btn btn-full" onclick="saveEditInv()" style="margin-top:12px;">&#9989; Save Changes</button>';
+  set('editinv-body',h);
+  el('editinv-modal').classList.add('open');
+}
+function saveEditInv(){
+  if(!EDIT_INV_ID)return;
+  var idx=INVESTMENTS.findIndex(function(x){return x.id===EDIT_INV_ID;});
+  if(idx<0)return;
+  INVESTMENTS[idx].type=gv('ei-type');
+  INVESTMENTS[idx].category=gv('ei-cat');
+  INVESTMENTS[idx].fundName=gv('ei-fname');
+  INVESTMENTS[idx].amount=parseFloat(gv('ei-amt'))||INVESTMENTS[idx].amount;
+  INVESTMENTS[idx].startDate=gv('ei-date');
+  INVESTMENTS[idx].status=gv('ei-status');
+  INVESTMENTS[idx].notes=gv('ei-notes');
+  saveStorage();
+  closeM('editinv-modal');
+  EDIT_INV_ID=null;
+  refreshAll();
+  if(CUR) spt('inv');
+}
+
+/* ── CLIENT PROFILE ── */
 function openProf(id){
   var c=CLIENTS.find(function(x){return x.id===id;});
   if(!c)return;
   CUR=c;
-  var avEl=el('prof-av');if(avEl)avEl.textContent=initials(c.name);
-  var idEl=el('prof-id');if(idEl)idEl.textContent=c.id;
-  var nmEl=el('prof-nm');if(nmEl)nmEl.textContent=c.name;
+  var av=el('prof-av');if(av)av.textContent=initials(c.name);
+  var pid=el('prof-id');if(pid)pid.textContent=c.id;
+  var pnm=el('prof-nm');if(pnm)pnm.textContent=c.name;
   var age=getAge(c.dob);
-  var metaEl=el('prof-meta');if(metaEl)metaEl.textContent=(age?'Age '+age+' \u2022 ':'')+( c.occupation||'')+( c.mobile?' \u2022 '+c.mobile:'')+( c.email?' \u2022 '+c.email:'');
-  var tgsEl=el('prof-tags');if(tgsEl)tgsEl.innerHTML=riskTag(c.risk)+kycTag(c.kyc);
+  var pm=el('prof-meta');if(pm)pm.textContent=(age?'Age '+age+' \u2022 ':'')+(c.occupation||'')+(c.mobile?' \u2022 '+c.mobile:'')+(c.email?' \u2022 '+c.email:'');
+  var pt=el('prof-tags');if(pt)pt.innerHTML=riskTag(c.risk)+kycTag(c.kyc);
   gp('profile');
   spt('ov');
 }
@@ -780,11 +875,11 @@ function spt(tab){
   });
   var c=CUR;if(!c)return;
   var invs=INVESTMENTS.filter(function(i){return i.clientId===c.id;});
-  if(tab==='ov')renderOv(c,invs);
-  if(tab==='det')renderDet(c);
-  if(tab==='inv')renderInvTab(invs);
-  if(tab==='port')renderPort(c,invs);
-  if(tab==='rec')renderRec(c,invs);
+  if(tab==='ov') renderOv(c,invs);
+  if(tab==='det') renderDet(c);
+  if(tab==='inv') renderInvTab(c,invs);
+  if(tab==='port') renderPort(c,invs);
+  if(tab==='rec') renderRec(c,invs);
 }
 
 function renderOv(c,invs){
@@ -808,14 +903,12 @@ function renderDet(c){
   var h='<div class="card"><div class="ctitle" style="margin-bottom:16px;">Personal Details</div><div class="ig">';
   h+=row('Full Name',c.name)+row('Date of Birth',c.dob)+row('Age',getAge(c.dob)?getAge(c.dob)+' years':null);
   h+=row('PAN',c.pan)+row('Mobile',c.mobile)+row('Email',c.email);
-  h+=row('Occupation',c.occupation)+row('KYC Status',c.kyc);
-  h+='</div></div>';
+  h+=row('Occupation',c.occupation)+row('KYC Status',c.kyc)+'</div></div>';
   h+='<div class="card"><div class="ctitle" style="margin-bottom:16px;">Bank Details</div><div class="ig">';
-  h+=row('Bank Name',c.bankName)+row('Account Number',c.accountNo)+row('IFSC Code',c.ifsc);
-  h+='</div></div>';
+  h+=row('Bank Name',c.bankName)+row('Account Number',c.accountNo)+row('IFSC Code',c.ifsc)+'</div></div>';
   h+='<div class="card"><div class="ctitle" style="margin-bottom:16px;">Nominee Details</div><div class="ig">';
-  h+=row('Nominee Name',c.nomName)+row('Relation',c.nomRel)+row('ID Last 4',c.nomId);
-  h+='</div></div>';
+  h+=row('Nominee Name',c.nomName)+row('Relation',c.nomRel)+row('Date of Birth',c.nomDob);
+  h+=row('Nominee Age',getAge(c.nomDob)?getAge(c.nomDob)+' years':null)+row('ID Last 4',c.nomId)+'</div></div>';
   if(c.address||c.notes){
     h+='<div class="card"><div class="ig">';
     if(c.address)h+='<div class="ii" style="grid-column:1/-1"><div class="il">Address</div><div class="iv">'+c.address+'</div></div>';
@@ -825,29 +918,34 @@ function renderDet(c){
   set('pt-det-c',h);
 }
 
-function renderInvTab(invs){
+function renderInvTab(c,invs){
   var h='<div class="card"><div class="chd"><div class="ctitle">Investment History</div><button class="btn btn-sm btn-teal" onclick="addInvForClient()">&#10133; Add</button></div>';
-  if(!invs.length){h+='<div class="empty"><div class="empty-ico">&#128200;</div><div class="empty-t">No investments yet</div><div class="empty-s">Add the first investment for this client</div></div></div>';set('pt-inv-c',h);return;}
-  h+='<div style="overflow-x:auto;"><table class="itable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Status</th></tr></thead><tbody>';
+  if(!invs.length){
+    h+='<div class="empty"><div class="empty-ico">&#128200;</div><div class="empty-t">No investments yet</div><div class="empty-s">Add the first investment for this client</div></div></div>';
+    set('pt-inv-c',h);return;
+  }
+  h+='<div style="overflow-x:auto;"><table class="itable"><thead><tr><th>Type</th><th>Fund Name</th><th>Category</th><th>Amount</th><th>Date</th><th>Status</th><th>Edit</th></tr></thead><tbody>';
   invs.forEach(function(i){
     var badge=i.type==='SIP'?'<span class="tsip-badge">SIP</span>':'<span class="tls-badge">Lumpsum</span>';
     var sc='s-'+i.status.toLowerCase();
-    h+='<tr><td>'+i.startDate+'</td><td>'+badge+'</td><td>'+i.category+'</td>';
+    h+='<tr><td>'+badge+'</td>';
+    h+='<td style="font-weight:500;">'+(i.fundName||'<span style="color:var(--muted);">—</span>')+'</td>';
+    h+='<td style="font-size:12px;color:var(--muted);">'+i.category+'</td>';
     h+='<td><strong>'+fmt(i.amount)+'</strong>'+(i.type==='SIP'?' <span style="font-size:11px;color:var(--muted);">/mo</span>':'')+'</td>';
-    h+='<td><span class="'+sc+'">'+i.status+'</span></td></tr>';
+    h+='<td style="font-size:12px;">'+( i.startDate||i.date)+'</td>';
+    h+='<td><span class="'+sc+'">'+i.status+'</span></td>';
+    h+='<td><button class="btn btn-sm btn-amber" onclick="openEditInv(\''+i.id+'\')">&#9998; Edit</button></td></tr>';
   });
   h+='</tbody></table></div></div>';
   set('pt-inv-c',h);
 }
 
-/* PORTFOLIO WITH CHARTS */
+/* ── PORTFOLIO CHARTS ── */
 function renderPort(c,invs){
   if(!invs.length){
     set('pt-port-c','<div class="empty"><div class="empty-ico">&#128200;</div><div class="empty-t">No investments yet</div><div class="empty-s">Add investments to see portfolio analysis</div></div>');
     return;
   }
-
-  /* Categorise */
   var eq=0,hy=0,dt=0,total=0;
   var catMap={};
   var typeMap={SIP:0,Lumpsum:0};
@@ -861,120 +959,59 @@ function renderPort(c,invs){
     if(typeMap[i.type]!==undefined) typeMap[i.type]+=i.amount;
     if(i.startDate){var mo=i.startDate.substring(0,7);monthMap[mo]=(monthMap[mo]||0)+i.amount;}
   });
-
   var eqP=total?Math.round(eq/total*100):0;
   var hyP=total?Math.round(hy/total*100):0;
   var dtP=total?Math.round(dt/total*100):0;
 
-  /* Asset summary */
   var h='<div class="card"><div class="ctitle" style="margin-bottom:14px;">Asset Allocation Overview</div>';
   h+='<div class="alloc-sum">';
   h+='<div class="as-card"><div class="as-pct" style="color:#1e40af;">'+eqP+'%</div><div class="as-label">Equity</div><div class="as-bar"><div class="as-fill" style="width:'+eqP+'%;background:#3b82f6;"></div></div></div>';
   h+='<div class="as-card"><div class="as-pct" style="color:#16a34a;">'+hyP+'%</div><div class="as-label">Hybrid</div><div class="as-bar"><div class="as-fill" style="width:'+hyP+'%;background:#22c55e;"></div></div></div>';
   h+='<div class="as-card"><div class="as-pct" style="color:#d97706;">'+dtP+'%</div><div class="as-label">Debt</div><div class="as-bar"><div class="as-fill" style="width:'+dtP+'%;background:#f59e0b;"></div></div></div>';
   h+='</div></div>';
-
-  /* Charts grid */
   h+='<div class="charts-grid">';
-
-  /* Chart 1 - Asset Donut */
   h+='<div class="chart-card"><div class="chart-title">Asset Allocation</div><div class="chart-sub">Equity / Hybrid / Debt split</div><div class="chart-wrap-sm"><canvas id="ch-alloc"></canvas></div></div>';
-
-  /* Chart 2 - SIP vs Lumpsum */
   h+='<div class="chart-card"><div class="chart-title">SIP vs Lumpsum</div><div class="chart-sub">Investment type split</div><div class="chart-wrap-sm"><canvas id="ch-type"></canvas></div></div>';
-
   h+='</div>';
-
-  /* Chart 3 - Category bars */
-  h+='<div class="card"><div class="ctitle" style="margin-bottom:14px;">Fund Category Breakdown</div><div style="height:'+Math.max(180,Object.keys(catMap).length*42)+'px;"><canvas id="ch-cat"></canvas></div></div>';
-
-  /* Chart 4 - Timeline */
+  h+='<div class="card"><div class="ctitle" style="margin-bottom:14px;">Fund Category Breakdown</div><div style="height:'+Math.max(180,Object.keys(catMap).length*44)+'px;"><canvas id="ch-cat"></canvas></div></div>';
   var months=Object.keys(monthMap).sort();
   if(months.length>1){
     h+='<div class="card"><div class="ctitle" style="margin-bottom:4px;">Investment Timeline</div><div class="chart-sub" style="margin-bottom:14px;">Monthly investment amounts</div><div class="chart-wrap"><canvas id="ch-time"></canvas></div></div>';
   }
-
   set('pt-port-c',h);
 
-  /* Build charts after DOM ready */
   setTimeout(function(){
-
-    /* Donut - Asset Allocation */
     destroyChart('ch-alloc');
-    var aCtx=document.getElementById('ch-alloc');
-    if(aCtx){
-      CHARTS['ch-alloc']=new Chart(aCtx,{
-        type:'doughnut',
-        data:{labels:['Equity','Hybrid','Debt'],datasets:[{data:[eqP,hyP,dtP],backgroundColor:['#3b82f6','#22c55e','#f59e0b'],borderWidth:2,borderColor:'#fff'}]},
-        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Outfit',size:11},padding:12}},tooltip:{callbacks:{label:function(ctx){return ctx.label+': '+ctx.raw+'%';}}}}  }
-      });
-    }
+    var a=document.getElementById('ch-alloc');
+    if(a) CHARTS['ch-alloc']=new Chart(a.getContext('2d'),{type:'doughnut',data:{labels:['Equity','Hybrid','Debt'],datasets:[{data:[eqP,hyP,dtP],backgroundColor:['#3b82f6','#22c55e','#f59e0b'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Outfit',size:11},padding:12}},tooltip:{callbacks:{label:function(ctx){return ctx.label+': '+ctx.raw+'%';}}}}}});
 
-    /* Pie - SIP vs Lumpsum */
     destroyChart('ch-type');
-    var tCtx=document.getElementById('ch-type');
-    if(tCtx){
-      CHARTS['ch-type']=new Chart(tCtx,{
-        type:'doughnut',
-        data:{labels:['SIP','Lumpsum'],datasets:[{data:[typeMap['SIP'],typeMap['Lumpsum']],backgroundColor:['#0e7490','#7c3aed'],borderWidth:2,borderColor:'#fff'}]},
-        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Outfit',size:11},padding:12}},tooltip:{callbacks:{label:function(ctx){return ctx.label+': '+fmt(ctx.raw);}}}}}
-      });
-    }
+    var t=document.getElementById('ch-type');
+    if(t) CHARTS['ch-type']=new Chart(t.getContext('2d'),{type:'doughnut',data:{labels:['SIP','Lumpsum'],datasets:[{data:[typeMap['SIP'],typeMap['Lumpsum']],backgroundColor:['#0e7490','#7c3aed'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Outfit',size:11},padding:12}},tooltip:{callbacks:{label:function(ctx){return ctx.label+': '+fmt(ctx.raw);}}}}}});
 
-    /* Horizontal Bar - Category */
     destroyChart('ch-cat');
-    var cCtx=document.getElementById('ch-cat');
-    if(cCtx){
-      var catLabels=Object.keys(catMap);
-      var catVals=catLabels.map(function(k){return catMap[k];});
-      var catPcts=catVals.map(function(v){return total?Math.round(v/total*100):0;});
-      var catColors=catLabels.map(function(cat){
-        if(EQ_CATS.indexOf(cat)>=0) return '#3b82f6';
-        if(HY_CATS.indexOf(cat)>=0) return '#22c55e';
-        return '#f59e0b';
-      });
-      CHARTS['ch-cat']=new Chart(cCtx,{
-        type:'bar',
-        data:{labels:catLabels,datasets:[{data:catPcts,backgroundColor:catColors,borderRadius:6,borderSkipped:false}]},
-        options:{
-          indexAxis:'y',responsive:true,maintainAspectRatio:false,
-          plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return catLabels[ctx.dataIndex]+': '+fmt(catVals[ctx.dataIndex])+' ('+ctx.raw+'%)';}}}},
-          scales:{
-            x:{grid:{color:'#f5f5f5'},ticks:{font:{family:'Outfit',size:11},color:'#aaa',callback:function(v){return v+'%';}},border:{display:false},max:100},
-            y:{grid:{display:false},ticks:{font:{family:'Outfit',size:11},color:'#555'},border:{display:false}}
-          }
-        }
-      });
+    var cc=document.getElementById('ch-cat');
+    if(cc){
+      var cl=Object.keys(catMap),cv=cl.map(function(k){return catMap[k];}),cp=cv.map(function(v){return total?Math.round(v/total*100):0;});
+      var cbg=cl.map(function(cat){return EQ_CATS.indexOf(cat)>=0?'#3b82f6':HY_CATS.indexOf(cat)>=0?'#22c55e':'#f59e0b';});
+      CHARTS['ch-cat']=new Chart(cc.getContext('2d'),{type:'bar',data:{labels:cl,datasets:[{data:cp,backgroundColor:cbg,borderRadius:6,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return cl[ctx.dataIndex]+': '+fmt(cv[ctx.dataIndex])+' ('+ctx.raw+'%)';}}}},scales:{x:{grid:{color:'#f5f5f5'},ticks:{font:{family:'Outfit',size:11},color:'#aaa',callback:function(v){return v+'%';}},border:{display:false},max:100},y:{grid:{display:false},ticks:{font:{family:'Outfit',size:11},color:'#555'},border:{display:false}}}}});
     }
 
-    /* Bar - Timeline */
     destroyChart('ch-time');
-    var tmCtx=document.getElementById('ch-time');
-    if(tmCtx&&months.length>1){
-      var tmVals=months.map(function(m){return monthMap[m];});
-      CHARTS['ch-time']=new Chart(tmCtx,{
-        type:'bar',
-        data:{labels:months,datasets:[{data:tmVals,backgroundColor:'#0e7490',borderRadius:6,borderSkipped:false}]},
-        options:{
-          responsive:true,maintainAspectRatio:false,
-          plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return fmt(ctx.raw);}}}},
-          scales:{
-            x:{grid:{display:false},ticks:{font:{family:'Outfit',size:10},color:'#aaa'},border:{display:false}},
-            y:{grid:{color:'#f5f5f5'},ticks:{font:{family:'Outfit',size:11},color:'#aaa',callback:function(v){return fmt(v);}},border:{display:false}}
-          }
-        }
-      });
+    var tm=document.getElementById('ch-time');
+    if(tm&&months.length>1){
+      var tv=months.map(function(m){return monthMap[m];});
+      CHARTS['ch-time']=new Chart(tm.getContext('2d'),{type:'bar',data:{labels:months,datasets:[{data:tv,backgroundColor:'#0e7490',borderRadius:6,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return fmt(ctx.raw);}}}},scales:{x:{grid:{display:false},ticks:{font:{family:'Outfit',size:10},color:'#aaa'},border:{display:false}},y:{grid:{color:'#f5f5f5'},ticks:{font:{family:'Outfit',size:11},color:'#aaa',callback:function(v){return fmt(v);}},border:{display:false}}}}});
     }
-
   },100);
 }
 
-/* RECOMMENDATIONS */
+/* ── RECOMMENDATIONS ── */
 function renderRec(c,invs){
   var recs=[];
   var age=getAge(c.dob)||0;
   var cats=invs.map(function(i){return i.category;});
-  var uniqueCats=cats.filter(function(v,i,a){return a.indexOf(v)===i;});
+  var uCats=cats.filter(function(v,i,a){return a.indexOf(v)===i;});
   var hasEq=cats.some(function(x){return EQ_CATS.indexOf(x)>=0;});
   var hasDt=cats.some(function(x){return DT_CATS.indexOf(x)>=0;});
   var hasMid=cats.indexOf('Mid Cap')>=0||cats.indexOf('Large & Mid Cap')>=0;
@@ -983,34 +1020,32 @@ function renderRec(c,invs){
   invs.forEach(function(i){total+=i.amount;if(EQ_CATS.indexOf(i.category)>=0)eq+=i.amount;});
   var eqP=total?Math.round(eq/total*100):0;
 
-  if(c.kyc!=='Done') recs.push({l:'rh',t:'KYC Action Needed',d:'KYC status is '+c.kyc+'. Complete KYC to enable smooth investments and redemptions.'});
+  if(c.kyc!=='Done') recs.push({l:'rh',t:'KYC Action Needed',d:'KYC is '+c.kyc+'. Complete KYC to enable smooth investments and redemptions.'});
   if(!c.nomName) recs.push({l:'rh',t:'No Nominee Added',d:'Add nominee details to secure the client\'s investments for their family.'});
-  if(!invs.length) recs.push({l:'rh',t:'No Investments Yet',d:'Client has no investments. Start with a SIP in a suitable fund category based on risk profile.'});
-  if(activeSips===0&&invs.length>0) recs.push({l:'rh',t:'No Active SIP',d:'Client has past investments but no active SIP. Regular SIPs build long-term wealth through rupee cost averaging.'});
-  if(age<50&&c.risk!=='Conservative'&&!hasEq) recs.push({l:'rh',t:'No Equity Exposure',d:'Client is '+age+' years old with '+c.risk+' risk profile. Equity is important for long-term wealth creation at this age.'});
+  if(!invs.length) recs.push({l:'rh',t:'No Investments Yet',d:'Client has no investments. Start with a SIP in a suitable category based on their risk profile.'});
+  if(activeSips===0&&invs.length>0) recs.push({l:'rh',t:'No Active SIP',d:'Client has investments but no active SIP. Regular SIPs build long-term wealth through rupee cost averaging.'});
+  if(age<50&&c.risk!=='Conservative'&&!hasEq) recs.push({l:'rh',t:'No Equity Exposure',d:'Client is '+age+' years old with '+c.risk+' profile. Equity is important for long-term wealth creation at this age.'});
   if(age>55&&eqP>65) recs.push({l:'rh',t:'High Equity at Age '+age,d:eqP+'% in equity is high for age '+age+'. Consider gradually shifting to hybrid or debt for capital protection.'});
-  if(c.risk==='Aggressive'&&!hasMid) recs.push({l:'rm',t:'No Mid/Small Cap Exposure',d:'Aggressive profile without Mid or Small Cap funds. These can significantly enhance long-term returns.'});
-  if(c.risk==='Moderate'&&!hasEq) recs.push({l:'rm',t:'No Equity for Moderate Profile',d:'Moderate investors should have equity exposure. Consider Large Cap or Flexi Cap funds for growth.'});
-  if(uniqueCats.length===1&&invs.length>2) recs.push({l:'rm',t:'Concentrated Portfolio',d:'All investments in one category. Diversify across equity, hybrid, and debt for better risk management.'});
-  if(age>50&&!hasDt&&c.risk!=='Aggressive') recs.push({l:'rm',t:'No Debt Allocation',d:'At age '+age+', some debt or hybrid allocation provides stability and capital protection.'});
-  if(invs.length>0&&activeSips>0) recs.push({l:'rl',t:'Consider Annual Step-Up SIP',d:'Suggest increasing SIP by ₹500–₹1,000 each year. Small increases significantly boost the final corpus over time.'});
-  if(uniqueCats.length>=3) recs.push({l:'rl',t:'Good Diversification',d:'Portfolio is well spread across categories. Review annually and rebalance if allocation drifts significantly.'});
+  if(c.risk==='Aggressive'&&!hasMid) recs.push({l:'rm',t:'No Mid/Small Cap Exposure',d:'Aggressive profile without Mid or Small Cap. These can significantly enhance long-term returns.'});
+  if(c.risk==='Moderate'&&!hasEq) recs.push({l:'rm',t:'No Equity for Moderate Profile',d:'Moderate investors should have equity. Consider Large Cap or Flexi Cap for growth.'});
+  if(uCats.length===1&&invs.length>2) recs.push({l:'rm',t:'Concentrated Portfolio',d:'All investments in one category. Diversify for better risk management.'});
+  if(age>50&&!hasDt&&c.risk!=='Aggressive') recs.push({l:'rm',t:'No Debt Allocation',d:'At age '+age+', some debt or hybrid provides stability and capital protection.'});
+  if(invs.length>0&&activeSips>0) recs.push({l:'rl',t:'Consider Annual Step-Up SIP',d:'Suggest increasing SIP by \u20B9500\u2013\u20B91,000 each year. Small increases significantly boost the final corpus.'});
+  if(uCats.length>=3) recs.push({l:'rl',t:'Good Diversification',d:'Portfolio is well spread. Review annually and rebalance if allocation drifts significantly.'});
 
   var h='<div class="card"><div class="ctitle" style="margin-bottom:14px;">Personalised Recommendations</div>';
   if(!recs.length){
     h+='<div class="empty"><div class="empty-ico">&#127775;</div><div class="empty-t">All good!</div><div class="empty-s">No major recommendations at this time.</div></div>';
   } else {
     h+='<div class="rlist">';
-    recs.forEach(function(r){
-      h+='<div class="ri '+r.l+'"><div class="rdot '+r.l+'"></div><div><div class="rtitle">'+r.t+'</div><div class="rdesc">'+r.d+'</div></div></div>';
-    });
+    recs.forEach(function(r){h+='<div class="ri '+r.l+'"><div class="rdot '+r.l+'"></div><div><div class="rtitle">'+r.t+'</div><div class="rdesc">'+r.d+'</div></div></div>';});
     h+='</div>';
   }
   h+='<p style="font-size:11px;color:var(--muted);margin-top:14px;font-weight:300;">&#9432; Based on age, risk profile and portfolio. Use professional judgement for specific fund recommendations.</p></div>';
   set('pt-rec-c',h);
 }
 
-/* ACTIONS */
+/* ── ACTION REQUIRED ── */
 function getActions(){
   var acts=[];
   CLIENTS.forEach(function(c){
@@ -1022,7 +1057,7 @@ function getActions(){
     var eq=0,total=0;
     invs.forEach(function(i){total+=i.amount;if(EQ_CATS.indexOf(i.category)>=0)eq+=i.amount;});
     var eqP=total?Math.round(eq/total*100):0;
-    if(c.kyc!=='Done') acts.push({c:c,msg:'KYC '+c.kyc+' — action needed',lv:'high'});
+    if(c.kyc!=='Done') acts.push({c:c,msg:'KYC '+c.kyc+' \u2014 action needed',lv:'high'});
     if(!c.nomName) acts.push({c:c,msg:'No nominee added',lv:'high'});
     if(activeSips===0) acts.push({c:c,msg:'No active SIP running',lv:'med'});
     if(age<50&&c.risk!=='Conservative'&&!hasEq&&invs.length>0) acts.push({c:c,msg:'No equity exposure (age '+age+')',lv:'high'});
@@ -1050,7 +1085,7 @@ function renderActions(){
   con.innerHTML=h;
 }
 
-/* ADD INV FOR CURRENT CLIENT */
+/* ── ADD INV FOR CLIENT ── */
 function addInvForClient(){
   if(!CUR)return;
   gp('addinv');
@@ -1059,7 +1094,7 @@ function addInvForClient(){
   fillInvClient();
 }
 
-/* EDIT CLIENT */
+/* ── EDIT CLIENT ── */
 function openEdit(){
   if(!CUR)return;
   var c=CUR;
@@ -1096,23 +1131,25 @@ function saveEdit(){
 }
 function closeM(id){var e=el(id);if(e)e.classList.remove('open');}
 
-/* SHEET */
+/* ── SHEET ── */
 function pushClient(c){
-  var d={type:'client',id:c.id,name:c.name,dob:c.dob,age:getAge(c.dob),pan:c.pan,mobile:c.mobile,email:c.email,riskProfile:c.risk,kycStatus:c.kyc,bankName:c.bankName,accountNo:c.accountNo,ifsc:c.ifsc,nomineeName:c.nomName,nomineeRelation:c.nomRel,nomineeId:c.nomId,address:c.address,notes:c.notes,dateAdded:c.dateAdded};
+  var d={type:'client',id:c.id,name:c.name,dob:c.dob,age:getAge(c.dob),pan:c.pan,mobile:c.mobile,email:c.email,riskProfile:c.risk,kycStatus:c.kyc,bankName:c.bankName,accountNo:c.accountNo,ifsc:c.ifsc,nomineeName:c.nomName,nomineeRelation:c.nomRel,nomineeDob:c.nomDob,nomineeId:c.nomId,address:c.address,notes:c.notes,dateAdded:c.dateAdded};
   fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).catch(function(){});
 }
 function pushInv(i){
-  var d={type:'investment',date:i.date,clientId:i.clientId,clientName:i.clientName,investType:i.type,fundCategory:i.category,amount:i.amount,startDate:i.startDate,status:i.status,notes:i.notes};
+  var d={type:'investment',date:i.date,clientId:i.clientId,clientName:i.clientName,investType:i.type,fundCategory:i.category,fundName:i.fundName||'',amount:i.amount,startDate:i.startDate,status:i.status,notes:i.notes};
   fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).catch(function(){});
 }
 function openSheet(){window.open('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit','_blank');}
 
-/* REFRESH ALL */
+/* ── REFRESH ALL ── */
 function refreshAll(){
-  renderDash();renderActions();renderGrid(CLIENTS);
+  renderDash();
+  renderActions();
+  renderGrid(CLIENTS);
   var cnt=getActions().length;
   el('abadge').textContent=cnt;
-  var saEl=el('s-act');if(saEl)saEl.textContent=cnt;
+  var sa=el('s-act');if(sa)sa.textContent=cnt;
 }
 </script>
 </body>
